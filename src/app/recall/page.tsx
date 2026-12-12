@@ -117,7 +117,19 @@ export default async function RecallPage() {
             <img src="/icons/icon-512.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
             <span>recall<span className="text-accent">.consulta.dev.br</span></span>
           </span>
-          <a href="#recall-form" className="inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-xs font-extrabold text-accent-foreground md:hidden">Consultar</a>
+          <details className="group relative md:hidden">
+            <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1 rounded-full bg-accent px-4 text-xs font-extrabold text-accent-foreground [&::-webkit-details-marker]:hidden">
+              Consultar <span aria-hidden="true" className="transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-52 rounded-xl border border-border bg-card p-2 shadow-xl">
+              <a href="#recall-form" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">Consultar veículo</a>
+              <a href="#como-funciona" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">Como funciona</a>
+              <a href="/marcas" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">Marcas</a>
+              <a href="/modelos" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">Modelos</a>
+              <a href="#api-docs" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">API</a>
+              <a href="https://consulta.dev.br" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">consulta.dev.br</a>
+            </div>
+          </details>
           <nav className="hidden items-center gap-6 text-xs font-semibold text-muted-foreground md:flex" aria-label="Produto">
             <a href="#recall-form" className="hover:text-foreground">Consultar</a>
             <a href="#como-funciona" className="hover:text-foreground">Como funciona</a>
