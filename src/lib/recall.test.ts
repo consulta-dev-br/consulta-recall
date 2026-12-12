@@ -10,6 +10,7 @@ import {
 import { parseCsvText, parseXlsxBuffer, rowsToCampaigns } from "./recall-import";
 import { parseProconReportHtml, parseProconResumoHtml, parseUltimasDezHtml, proconCampaignsToRecall } from "./recall-procon";
 import { OFFICIAL_BRAND_RECALL_LINKS, RECALL_SOURCES } from "./recall-sources";
+import { groupCampaignsByBrand, groupCampaignsByModel, recallBrandUrl, recallModelUrl, recallSlug } from "./recall-seo";
 
 const META: RecallDatasetMeta = {
   source: "SENACON/MJSP (gov.br) — planilha oficial de campanhas de recall",
@@ -238,5 +239,33 @@ describe("fontes oficiais por montadora (somente links)", () => {
     expect(ids).toContain("official-chevrolet");
     expect(OFFICIAL_BRAND_RECALL_LINKS.map((l) => l.brand)).toEqual(["Fiat", "Chevrolet", "Volkswagen"]);
     for (const link of OFFICIAL_BRAND_RECALL_LINKS) expect(link.url).toMatch(/^https:\/\//);
+  });
+});
+
+describe("SEO programático do recall (marcas/modelos)", () => {
+  it("slug ignora acentos e pontuação", () => {
+    expect(recallSlug("Citroën C3 Aircross!")).toBe("citroen-c3-aircross");
+  });
+
+  it("agrupa por marca/modelo respeitando o corte mínimo", () => {
+    const campaigns: RecallCampaign[] = [
+      { id: "a1", brand: "Volkswagen", model: "Gol" },
+      { id: "a2", brand: "Volkswagen", model: "Gol" },
+      { id: "a3", brand: "Volkswagen", model: "T-Cross" },
+      { id: "b1", brand: "Rara", model: "X" },
+    ];
+    const brands = groupCampaignsByBrand(campaigns);
+    expect(brands.map((b) => b.slug)).toEqual(["volkswagen"]);
+    expect(brands[0]?.models).toBe(2);
+    expect(groupCampaignsByModel(campaigns)).toHaveLength(0);
+  });
+
+  it("base real tem marcas e modelos suficientes e URLs no subdomínio", () => {
+    const brands = groupCampaignsByBrand();
+    const models = groupCampaignsByModel();
+    expect(brands.length).toBeGreaterThan(40);
+    expect(models.length).toBeGreaterThan(100);
+    expect(recallBrandUrl(brands[0]!.slug)).toMatch(/^https:\/\/recall\.consulta\.dev\.br\/marcas\//);
+    expect(recallModelUrl(models[0]!.slug)).toMatch(/^https:\/\/recall\.consulta\.dev\.br\/modelos\//);
   });
 });

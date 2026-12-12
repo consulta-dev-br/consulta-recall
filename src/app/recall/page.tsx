@@ -112,12 +112,16 @@ export default async function RecallPage() {
       {/* Header próprio do produto (landing independente, igual à do Autofill) */}
       <header className="border-b border-border/60">
         <div className="container mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-8">
-          <span className="text-sm font-extrabold tracking-tight text-foreground">
-            recall<span className="text-accent">.consulta.dev.br</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-foreground">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/icons/icon-512.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
+            <span>recall<span className="text-accent">.consulta.dev.br</span></span>
           </span>
           <nav className="flex items-center gap-4 text-xs font-semibold text-muted-foreground sm:gap-6" aria-label="Produto">
             <a href="#recall-form" className="hover:text-foreground">Consultar</a>
             <a href="#como-funciona" className="hover:text-foreground">Como funciona</a>
+            <a href="/marcas" className="hover:text-foreground">Marcas</a>
+            <a href="/modelos" className="hover:text-foreground">Modelos</a>
             <a href="#api-docs" className="hover:text-foreground">API</a>
             <a href="https://consulta.dev.br" className="hover:text-foreground">consulta.dev.br</a>
           </nav>
