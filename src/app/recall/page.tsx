@@ -37,7 +37,7 @@ function CodeBlock({ id, title, code }: { id: string; title: string; code: strin
         <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{title}</span>
         <CopyCodeButton targetId={id} />
       </div>
-      <pre id={id} className="overflow-x-auto p-4 text-xs leading-relaxed text-foreground sm:text-[13px]">{code}</pre>
+      <pre id={id} className="overflow-x-auto p-4 text-[11px] leading-relaxed text-foreground sm:text-[13px]">{code}</pre>
     </div>
   );
 }
