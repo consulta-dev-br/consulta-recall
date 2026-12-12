@@ -12,7 +12,7 @@ export function BrandTile({ slug, size = 40, className = "" }: { slug: string; s
   return (
     <span
       aria-hidden="true"
-      className={`inline-block shrink-0 rounded-lg border border-border bg-white ${className}`}
+      className={`inline-block shrink-0 rounded-lg bg-white ${className}`}
       style={{
         width: size,
         height: size,
