@@ -11,6 +11,7 @@ import { parseCsvText, parseXlsxBuffer, rowsToCampaigns } from "./recall-import"
 import { parseProconReportHtml, parseProconResumoHtml, parseUltimasDezHtml, proconCampaignsToRecall } from "./recall-procon";
 import { OFFICIAL_BRAND_RECALL_LINKS, RECALL_SOURCES } from "./recall-sources";
 import { groupCampaignsByBrand, groupCampaignsByModel, recallBrandUrl, recallModelUrl, recallSlug } from "./recall-seo";
+import brandSprite from "./brand-sprite.json";
 
 const META: RecallDatasetMeta = {
   source: "SENACON/MJSP (gov.br) — planilha oficial de campanhas de recall",
@@ -265,6 +266,7 @@ describe("SEO programático do recall (marcas/modelos)", () => {
     const models = groupCampaignsByModel();
     expect(brands.length).toBeGreaterThan(40);
     expect(models.length).toBeGreaterThan(100);
+    for (const brand of brands) expect((brandSprite.positions as Record<string, number[]>)[brand.slug]).toBeDefined();
     expect(recallBrandUrl(brands[0]!.slug)).toMatch(/^https:\/\/recall\.consulta\.dev\.br\/marcas\//);
     expect(recallModelUrl(models[0]!.slug)).toMatch(/^https:\/\/recall\.consulta\.dev\.br\/modelos\//);
   });

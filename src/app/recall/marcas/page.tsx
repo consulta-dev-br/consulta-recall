@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrandTile } from "@/components/BrandTile";
 import { RecallSiteShell } from "@/components/RecallSiteShell";
 import { redirectRecallHome } from "@/lib/recall-redirect";
 import { createPageMetadata, serializeJsonLd } from "@/lib/seo";
@@ -46,8 +47,9 @@ export default function BrandsIndexPage() {
         <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">
           {brands.map((brand) => (
             <li key={brand.slug}>
-              <Link href={`/marcas/${brand.slug}`} className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-secondary">
-                <span className="text-sm font-bold text-foreground">{brand.name}</span>
+              <Link href={`/marcas/${brand.slug}`} className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-secondary">
+                <BrandTile slug={brand.slug} size={44} />
+                <span className="flex-1 text-sm font-bold text-foreground">{brand.name}</span>
                 <span className="text-xs font-semibold text-muted-foreground">{brand.campaigns.length} campanhas · {brand.models} modelos</span>
               </Link>
             </li>

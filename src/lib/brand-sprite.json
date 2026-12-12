@@ -1,0 +1,232 @@
+{
+  "cell": 112,
+  "cols": 8,
+  "rows": 7,
+  "total": 56,
+  "positions": {
+    "bmw-automoveis": [
+      0,
+      0
+    ],
+    "fiat": [
+      1,
+      0
+    ],
+    "mercedes-benz": [
+      2,
+      0
+    ],
+    "volkswagen": [
+      3,
+      0
+    ],
+    "ford": [
+      4,
+      0
+    ],
+    "chevrolet": [
+      5,
+      0
+    ],
+    "audi": [
+      6,
+      0
+    ],
+    "volvo": [
+      7,
+      0
+    ],
+    "jeep": [
+      0,
+      1
+    ],
+    "honda-automoveis": [
+      1,
+      1
+    ],
+    "porsche": [
+      2,
+      1
+    ],
+    "land-rover": [
+      3,
+      1
+    ],
+    "citroen": [
+      4,
+      1
+    ],
+    "toyota": [
+      5,
+      1
+    ],
+    "peugeot": [
+      6,
+      1
+    ],
+    "subaru": [
+      7,
+      1
+    ],
+    "mercedes-bens": [
+      0,
+      2
+    ],
+    "mitsubishi": [
+      1,
+      2
+    ],
+    "nissan": [
+      2,
+      2
+    ],
+    "ram": [
+      3,
+      2
+    ],
+    "renault": [
+      4,
+      2
+    ],
+    "bmw": [
+      5,
+      2
+    ],
+    "hyundai": [
+      6,
+      2
+    ],
+    "chrysler": [
+      7,
+      2
+    ],
+    "dodge": [
+      0,
+      3
+    ],
+    "jaguar": [
+      1,
+      3
+    ],
+    "lexus": [
+      2,
+      3
+    ],
+    "kia": [
+      3,
+      3
+    ],
+    "ducati": [
+      4,
+      3
+    ],
+    "aston-martin": [
+      5,
+      3
+    ],
+    "agrale": [
+      6,
+      3
+    ],
+    "caoa-chery": [
+      7,
+      3
+    ],
+    "maserati": [
+      0,
+      4
+    ],
+    "mini": [
+      1,
+      4
+    ],
+    "suzuki-automoveis": [
+      2,
+      4
+    ],
+    "amg": [
+      3,
+      4
+    ],
+    "bentley": [
+      4,
+      4
+    ],
+    "chery": [
+      5,
+      4
+    ],
+    "smart": [
+      6,
+      4
+    ],
+    "ferrari": [
+      7,
+      4
+    ],
+    "suzuki": [
+      0,
+      5
+    ],
+    "troller": [
+      1,
+      5
+    ],
+    "burigotto": [
+      2,
+      5
+    ],
+    "ktm": [
+      3,
+      5
+    ],
+    "makita": [
+      4,
+      5
+    ],
+    "mclaren": [
+      5,
+      5
+    ],
+    "chicco": [
+      6,
+      5
+    ],
+    "galzerano": [
+      7,
+      5
+    ],
+    "lifan-motors": [
+      0,
+      6
+    ],
+    "volare": [
+      1,
+      6
+    ],
+    "bmw-motocicletas": [
+      2,
+      6
+    ],
+    "changhe": [
+      3,
+      6
+    ],
+    "daewoo": [
+      4,
+      6
+    ],
+    "hdsp-comercio-de-veiculos": [
+      5,
+      6
+    ],
+    "jac": [
+      6,
+      6
+    ],
+    "stihl": [
+      7,
+      6
+    ]
+  }
+}

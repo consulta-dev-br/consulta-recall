@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrandTile } from "@/components/BrandTile";
 import { RecallSiteShell } from "@/components/RecallSiteShell";
 import { redirectRecallHome } from "@/lib/recall-redirect";
 import { RecallChecker } from "@/components/RecallChecker";
@@ -69,7 +70,10 @@ export default async function BrandPage({ params }: Params) {
           <span aria-hidden="true"> / </span>
           <span aria-current="page" className="text-foreground">{brand.name}</span>
         </nav>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Recall {brand.name}</h1>
+        <div className="mt-4 flex items-center gap-4">
+          <BrandTile slug={brand.slug} size={64} />
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Recall {brand.name}</h1>
+        </div>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
           A {brand.name} registra <strong className="text-foreground">{brand.campaigns.length} entradas de campanha</strong> em{" "}
           <strong className="text-foreground">{brand.models} modelos</strong> na base pública do Procon-SP. Campanhas de recall valem para
