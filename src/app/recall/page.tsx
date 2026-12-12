@@ -191,10 +191,12 @@ export default async function RecallPage() {
             </p>
             <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
               {latestCampaigns.map((campaign) => (
-                <li key={campaign.proconId} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 sm:px-5">
-                  <time className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-bold text-accent">{campaign.date}</time>
-                  <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground" title={campaign.legalName}>{campaign.legalName}</span>
-                  <span className="text-xs text-muted-foreground">campanha nº {campaign.proconId} no Procon-SP</span>
+                <li key={campaign.proconId} className="flex flex-col gap-1.5 px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 sm:px-5">
+                  <span className="order-1 min-w-0 flex-1 text-sm font-semibold text-foreground sm:order-2 sm:truncate" title={campaign.legalName}>{campaign.legalName}</span>
+                  <span className="order-2 flex items-center gap-2 sm:contents">
+                    <time className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-bold text-accent sm:order-1">{campaign.date}</time>
+                    <span className="text-xs text-muted-foreground sm:order-3">campanha nº {campaign.proconId} no Procon-SP</span>
+                  </span>
                 </li>
               ))}
             </ul>
