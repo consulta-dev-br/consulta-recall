@@ -74,8 +74,14 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
       };
       const marcaModelo = pick("marca_modelo", "marca_modelo_versao", "marcaModelo");
       if (marcaModelo) {
+        // Formatos vistos no CRLV-e: "MARCA/MODELO" (ex.: SCANIA/G 380 A4X2),
+        // "MARCA - MODELO" e "MARCA  MODELO" (espaço duplo).
+        const slash = marcaModelo.indexOf("/");
         const parts = marcaModelo.split(/\s{2,}| - /);
-        if (parts.length > 1) { setBrand(parts[0]); setModel(parts.slice(1).join(" - ")); }
+        if (slash > 0) {
+          setBrand(marcaModelo.slice(0, slash).trim());
+          setModel(marcaModelo.slice(slash + 1).trim().replace(/\s*\/\s*/g, " "));
+        } else if (parts.length > 1) { setBrand(parts[0]); setModel(parts.slice(1).join(" - ")); }
         else setModel(marcaModelo);
       }
       const chassi = pick("chassi", "vin", "numero_chassi");
@@ -139,7 +145,7 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
   }
 
   const status = result ? STATUS_COPY[result.status] : null;
-  const inputClass = "w-full rounded-lg border border-border bg-background px-2.5 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+  const inputClass = "w-full rounded-lg border border-border bg-background px-3 py-2.5 text-[16px] leading-snug text-foreground placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 sm:text-xs sm:py-2";
 
   return (
     <div>
@@ -162,7 +168,7 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
           </div>
 
           {/* Scan do CRLV-e — sempre visível, igual ao hero do Autofill */}
-          <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-accent/25 bg-accent/5 p-3">
+          <div className="mt-4 flex flex-col gap-3 rounded-xl border border-accent/25 bg-accent/5 p-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between">
             <div className="min-w-0">
               <p className="inline-flex items-center gap-1.5 text-xs font-extrabold text-foreground"><CarFront className="h-4 w-4 text-accent" aria-hidden="true" /> Novo veículo · CRLV-e</p>
               <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">Use a câmera para ler o QR oficial e preencher marca/modelo e ano automaticamente.</p>
@@ -170,7 +176,7 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
             <button
               type="button"
               onClick={openScanner}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-accent px-3 py-2.5 text-xs font-extrabold text-accent-foreground shadow-sm transition hover:bg-accent/90"
+              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2.5 text-xs font-extrabold text-accent-foreground shadow-sm transition hover:bg-accent/90 min-[480px]:w-auto"
             >
               {autofillConfiguration && !scannerReady ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Camera className="h-4 w-4" aria-hidden="true" />}
               Abrir câmera
@@ -178,7 +184,7 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
           </div>
           {scanNotice ? <p className="mt-3 rounded-lg border border-border bg-background px-3 py-2 text-[11px] leading-relaxed text-muted-foreground" role="status">{scanNotice}</p> : null}
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5">
+          <div className="mt-4 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
             <label className="col-span-2">
               <span className="mb-1 block text-[10px] font-bold text-foreground">Modelo do veículo</span>
               <input id="recall-model" name="modelo" className={inputClass} placeholder="Ex.: Gol, Onix, Hilux…" value={model} onChange={(e) => setModel(e.target.value)} />
@@ -197,7 +203,7 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
             </label>
           </div>
 
-          <button type="submit" disabled={loading} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90 disabled:opacity-60 sm:w-auto">
+          <button type="submit" disabled={loading} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90 disabled:opacity-60 sm:w-auto">
             {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
             Consultar recall
           </button>

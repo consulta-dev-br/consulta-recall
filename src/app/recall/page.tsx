@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Camera, Database, FileJson2, ScanLine, ShieldAlert } from "lucide-react";
 import { CopyCodeButton } from "@/components/CopyCodeButton";
 import { RecallChecker } from "@/components/RecallChecker";
-import { getPublicAutofillConfiguration, publicAutofillPublicConfiguration } from "@/lib/public-autofill";
+import { headers } from "next/headers";
+import { getPublicAutofillConfigurationForHost, publicAutofillPublicConfiguration } from "@/lib/public-autofill";
 import { proconIdFromCampaignId } from "@/lib/recall-procon";
 import { fetchLatestProconCampaigns } from "@/lib/recall-procon-live";
 import { recallDataset, recallStats } from "@/lib/recall";
@@ -84,7 +85,7 @@ else                                  showBadge("Nenhuma campanha desta base cas
 export default async function RecallPage() {
   let autofillConfiguration = null;
   try {
-    const runtime = getPublicAutofillConfiguration();
+    const runtime = getPublicAutofillConfigurationForHost((await headers()).get("host"));
     autofillConfiguration = runtime ? publicAutofillPublicConfiguration(runtime) : null;
   } catch {
     autofillConfiguration = null;
@@ -113,15 +114,15 @@ export default async function RecallPage() {
       <header className="border-b border-border/60">
         <div className="container mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-8">
           <span className="inline-flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-foreground">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/icons/icon-512.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
             <span>recall<span className="text-accent">.consulta.dev.br</span></span>
           </span>
-          <nav className="flex items-center gap-4 text-xs font-semibold text-muted-foreground sm:gap-6" aria-label="Produto">
+          <a href="#recall-form" className="inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-xs font-extrabold text-accent-foreground md:hidden">Consultar</a>
+          <nav className="hidden items-center gap-6 text-xs font-semibold text-muted-foreground md:flex" aria-label="Produto">
             <a href="#recall-form" className="hover:text-foreground">Consultar</a>
             <a href="#como-funciona" className="hover:text-foreground">Como funciona</a>
-            <a href="/marcas" className="hover:text-foreground">Marcas</a>
-            <a href="/modelos" className="hover:text-foreground">Modelos</a>
+            <Link href="/marcas" className="hover:text-foreground">Marcas</Link>
+            <Link href="/modelos" className="hover:text-foreground">Modelos</Link>
             <a href="#api-docs" className="hover:text-foreground">API</a>
             <a href="https://consulta.dev.br" className="hover:text-foreground">consulta.dev.br</a>
           </nav>
