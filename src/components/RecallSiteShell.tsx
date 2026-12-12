@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RecallMobileMenu } from "./RecallMobileMenu";
 import type { ReactNode } from "react";
 
 /** Casca mínima das páginas do recall.consulta.dev.br (independente, igual ao Autofill). */
@@ -11,18 +12,13 @@ export function RecallSiteShell({ children }: { children: ReactNode }) {
             <img src="/icons/icon-512.png" alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
             <span>recall<span className="text-accent">.consulta.dev.br</span></span>
           </Link>
-          <details className="group relative md:hidden">
-            <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1 rounded-full bg-accent px-4 text-xs font-extrabold text-accent-foreground [&::-webkit-details-marker]:hidden">
-              Consultar <span aria-hidden="true" className="transition-transform group-open:rotate-180">▾</span>
-            </summary>
-            <div className="absolute right-0 top-[calc(100%+8px)] z-50 w-52 rounded-xl border border-border bg-card p-2 shadow-xl">
-              <Link href="/" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">Consultar veículo</Link>
-              <Link href="/marcas" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">Marcas</Link>
-              <Link href="/modelos" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">Modelos</Link>
-              <Link href="/#api-docs" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">API</Link>
-              <a href="https://consulta.dev.br" className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-secondary">consulta.dev.br</a>
-            </div>
-          </details>
+          <RecallMobileMenu links={[
+            { href: "/", label: "Consultar veículo" },
+            { href: "/marcas", label: "Marcas" },
+            { href: "/modelos", label: "Modelos" },
+            { href: "/#api-docs", label: "API" },
+            { href: "https://consulta.dev.br", label: "consulta.dev.br", external: true },
+          ]} />
           <nav className="hidden items-center gap-6 text-xs font-semibold text-muted-foreground md:flex" aria-label="Produto">
             <Link href="/" className="hover:text-foreground">Consultar</Link>
             <Link href="/marcas" className="hover:text-foreground">Marcas</Link>
