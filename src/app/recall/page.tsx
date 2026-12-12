@@ -130,8 +130,8 @@ export default async function RecallPage() {
       </header>
 
       {/* Hero no padrão das landings Consulta (Autofill): copy + leitor de CRLV-e */}
-      <section className="container mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-[1fr_1.15fr] lg:items-start">
-        <div className="space-y-5">
+      <section className="container mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-14 pt-8 sm:px-8 sm:pt-12 lg:grid lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-10">
+        <div className="space-y-4 lg:col-start-1">
           <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 text-xs font-bold text-accent">
             <Database className="h-3.5 w-3.5" aria-hidden="true" /> Grátis · recall.consulta.dev.br
           </span>
@@ -139,6 +139,12 @@ export default async function RecallPage() {
             API Nacional de Recall de Veículos
           </h1>
           <p className="text-lg font-semibold text-foreground sm:text-xl">Seu veículo tem recall aberto?</p>
+        </div>
+        {/* No mobile o scan/busca vem antes do texto corrido; no desktop fica à direita */}
+        <div className="lg:col-start-2 lg:row-start-1 lg:row-end-3">
+          <RecallChecker autofillConfiguration={autofillConfiguration} />
+        </div>
+        <div className="space-y-5 lg:col-start-1">
           <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Transformamos o Sistema de Acompanhamento de Recall do <strong className="text-foreground">Procon-SP</strong> — campanhas de veículos
             de todo o Brasil desde 2002 — numa API aberta. Consulte por modelo, ano ou chassi, ou leia o QR do CRLV-e com o
@@ -163,9 +169,6 @@ export default async function RecallPage() {
             {stats.importedAt ? ` · versão ${stats.baseVersion}` : ""} · fonte:{" "}
             <a className="font-semibold text-accent underline" href={stats.sourceUrl} target="_blank" rel="noreferrer">Sistema de Acompanhamento de Recall do Procon-SP</a>.
           </p>
-        </div>
-        <div>
-          <RecallChecker autofillConfiguration={autofillConfiguration} />
         </div>
       </section>
 
