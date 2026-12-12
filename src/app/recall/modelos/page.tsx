@@ -44,7 +44,7 @@ export default async function ModelsIndexPage() {
         <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">
           {models.map((model) => (
             <li key={model.slug}>
-              <Link href={`/modelos/${model.slug}`} className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-secondary">
+              <Link href={`/modelos/${model.slug}`} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-secondary">
                 <span className="text-sm font-bold text-foreground">{[model.brand, model.name].filter(Boolean).join(" ")}</span>
                 <span className="text-xs font-semibold text-muted-foreground">{model.campaigns.length} campanhas</span>
               </Link>

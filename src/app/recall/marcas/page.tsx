@@ -47,7 +47,7 @@ export default function BrandsIndexPage() {
         <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">
           {brands.map((brand) => (
             <li key={brand.slug}>
-              <Link href={`/marcas/${brand.slug}`} className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-secondary">
+              <Link href={`/marcas/${brand.slug}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-secondary">
                 <BrandTile slug={brand.slug} size={44} />
                 <span className="flex-1 text-sm font-bold text-foreground">{brand.name}</span>
                 <span className="text-xs font-semibold text-muted-foreground">{brand.campaigns.length} campanhas · {brand.models} modelos</span>
