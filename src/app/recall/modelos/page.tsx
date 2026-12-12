@@ -38,7 +38,7 @@ export default function ModelsIndexPage() {
         </nav>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Recall por modelo</h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          {models.length} modelos com ao menos 3 campanhas registradas na base pública do Procon-SP.
+          {models.length} modelos com campanhas registradas na base pública do Procon-SP.
           Só listamos modelos com histórico real na fonte — nada de página por cidade ou modelo sem campanha.
         </p>
         <ul className="mt-8 grid gap-2.5 sm:grid-cols-2">

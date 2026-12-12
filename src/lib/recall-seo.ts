@@ -1,8 +1,8 @@
 /**
  * SEO programático do recall (adaptado do padrão das páginas locais):
  * páginas públicas server-side por marca e por modelo, geradas da base real
- * do Procon-SP importada. Só entra no sitemap o que passa no corte de
- * qualidade (marca ≥3 campanhas; modelo ≥3 campanhas) — abaixo disso, 404.
+ * do Procon-SP importada. Só entra no sitemap o que existe na fonte
+ * (marca/modelo com ao menos 1 campanha); o que não existe retorna 404.
  *
  * Geo: as campanhas de recall são nacionais e a fonte não publica incidência
  * por UF/cidade; por isso NÃO há páginas por cidade/estado (seria conteúdo
@@ -11,8 +11,10 @@
 import { recallDataset, type RecallCampaign } from "./recall";
 
 export const RECALL_PUBLIC_URL = "https://recall.consulta.dev.br";
-export const MIN_BRAND_CAMPAIGNS = 3;
-export const MIN_MODEL_CAMPAIGNS = 3;
+// Decisão de produto: TODAS as marcas/modelos da base ganham página
+// (tráfego orgânico gratuito); o corte é só a existência da campanha na fonte.
+export const MIN_BRAND_CAMPAIGNS = 1;
+export const MIN_MODEL_CAMPAIGNS = 1;
 
 export function recallSlug(raw: string): string {
   return raw

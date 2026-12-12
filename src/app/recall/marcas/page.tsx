@@ -39,7 +39,7 @@ export default function BrandsIndexPage() {
         </nav>
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">Recall por marca</h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          {brands.length} marcas com ao menos 3 campanhas registradas na base pública do Procon-SP ({totalCampaigns} entradas por modelo).
+          {brands.length} marcas com campanhas registradas na base pública do Procon-SP ({totalCampaigns} entradas por modelo).
           As campanhas são nacionais: não há incidência por cidade/UF na fonte, por isso não inventamos páginas locais.
           Escolha a marca para ver as campanhas — e consulte o seu veículo por modelo, ano ou chassi.
         </p>

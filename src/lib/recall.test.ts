@@ -255,9 +255,9 @@ describe("SEO programático do recall (marcas/modelos)", () => {
       { id: "b1", brand: "Rara", model: "X" },
     ];
     const brands = groupCampaignsByBrand(campaigns);
-    expect(brands.map((b) => b.slug)).toEqual(["volkswagen"]);
+    expect(brands.map((b) => b.slug)).toEqual(["volkswagen", "rara"]);
     expect(brands[0]?.models).toBe(2);
-    expect(groupCampaignsByModel(campaigns)).toHaveLength(0);
+    expect(groupCampaignsByModel(campaigns).map((m) => m.slug)).toEqual(["gol", "t-cross", "x"]);
   });
 
   it("base real tem marcas e modelos suficientes e URLs no subdomínio", () => {
