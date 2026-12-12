@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { RecallSiteShell } from "@/components/RecallSiteShell";
+import { redirectRecallHome } from "@/lib/recall-redirect";
 import { createPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { breadcrumbJsonLd, groupCampaignsByBrand, RECALL_PUBLIC_URL, webSiteJsonLd } from "@/lib/recall-seo";
 
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function BrandsIndexPage() {
   const brands = groupCampaignsByBrand();
-  if (!brands.length) notFound();
+  if (!brands.length) return redirectRecallHome();
   const totalCampaigns = brands.reduce((sum, b) => sum + b.campaigns.length, 0);
 
   return (

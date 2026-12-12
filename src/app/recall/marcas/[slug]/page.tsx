@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { RecallSiteShell } from "@/components/RecallSiteShell";
+import { redirectRecallHome } from "@/lib/recall-redirect";
 import { RecallChecker } from "@/components/RecallChecker";
 import { getPublicAutofillConfiguration, publicAutofillPublicConfiguration } from "@/lib/public-autofill";
 import { createPageMetadata, serializeJsonLd } from "@/lib/seo";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function BrandPage({ params }: Params) {
   const { slug } = await params;
   const brand = findBrandGroup(slug);
-  if (!brand) notFound();
+  if (!brand) return redirectRecallHome();
 
   let autofillConfiguration = null;
   try {

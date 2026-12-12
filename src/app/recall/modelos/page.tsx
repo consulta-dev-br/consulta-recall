@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { RecallSiteShell } from "@/components/RecallSiteShell";
+import { redirectRecallHome } from "@/lib/recall-redirect";
 import { createPageMetadata, serializeJsonLd } from "@/lib/seo";
 import { breadcrumbJsonLd, groupCampaignsByModel, RECALL_PUBLIC_URL, webSiteJsonLd } from "@/lib/recall-seo";
 
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
   openGraph: { ...(base.openGraph ?? {}), url: `${RECALL_PUBLIC_URL}/modelos` },
 };
 
-export default function ModelsIndexPage() {
+export default async function ModelsIndexPage() {
   const models = groupCampaignsByModel();
-  if (!models.length) notFound();
+  if (!models.length) return redirectRecallHome();
 
   return (
     <RecallSiteShell>
