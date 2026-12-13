@@ -163,7 +163,6 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
         <form id="recall-form" onSubmit={submit} className="px-5 py-6 sm:px-8 sm:py-7">
           <div className="text-center">
             <p className="text-xl font-semibold tracking-tight text-foreground">Verifique pelo CRLV-e</p>
-            <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">Leia o QR oficial do documento — ou digite os dados do veículo</p>
           </div>
 
           {/* Barra única estilo Google: chassi (VIN) | câmera | consultar */}
@@ -211,9 +210,9 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
             type="button"
             aria-expanded={showManual}
             onClick={() => setShowManual((v) => !v)}
-            className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-border bg-background px-4 text-center text-sm font-semibold leading-snug text-foreground transition-colors hover:border-accent hover:text-accent"
           >
-            Sem o CRLV-e agora? Digite os dados do veículo <span aria-hidden="true" className={`transition-transform ${showManual ? "rotate-180" : ""}`}>▾</span>
+            <span>Sem o CRLV-e agora?<span className="block sm:inline"> Digite os dados do veículo</span></span> <span aria-hidden="true" className={`transition-transform ${showManual ? "rotate-180" : ""}`}>▾</span>
           </button>
           {showManual ? (
           <div className="mt-4 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2">
