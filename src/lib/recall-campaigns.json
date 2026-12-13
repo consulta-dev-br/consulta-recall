@@ -4,7 +4,7 @@
   "baseVersion": "2026-12-12",
   "importedAt": "2026-12-12T14:20:41.908Z",
   "totalCampaignsInSource": 2317,
-  "vehicleCampaigns": 1499,
+  "vehicleCampaigns": 1494,
   "campaigns": [
     {
       "brand": "FORD",
@@ -20716,15 +20716,6 @@
       "affectedVehiclesText": "7.921"
     },
     {
-      "brand": "GALZERANO",
-      "manufacturerNotice": "AP 14/11/2013",
-      "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
-      "id": "procon-770-1",
-      "model": "ORION",
-      "yearsText": "CADEIRA PARA TRANSPORTE DE CRIANÇAS EM VEÍCULOS",
-      "affectedVehiclesText": "60"
-    },
-    {
       "brand": "PEUGEOT",
       "manufacturerNotice": "AP 11/11/2013",
       "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
@@ -21083,60 +21074,6 @@
       "model": "STRADA FIRE CABINE NORMAL E ESTENDIDA 1.4",
       "yearsText": "VEÍCULOS DE PASSEIO E UTILITÁRIOS LEVES",
       "affectedVehiclesText": "315"
-    },
-    {
-      "brand": "CHICCO",
-      "manufacturerNotice": "AP 23/07/2013",
-      "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
-      "id": "procon-737-1",
-      "model": "SYNTESIS",
-      "yearsText": "CADEIRA PARA TRANSPORTE DE CRIANÇAS EM VEÍCULOS",
-      "affectedVehiclesText": "7.842"
-    },
-    {
-      "brand": "CHICCO",
-      "manufacturerNotice": "AP 23/07/2013",
-      "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
-      "id": "procon-737-2",
-      "model": "AUTO-FIX",
-      "yearsText": "CADEIRA PARA TRANSPORTE DE CRIANÇAS EM VEÍCULOS",
-      "affectedVehiclesText": "7.842"
-    },
-    {
-      "brand": "GALZERANO",
-      "manufacturerNotice": "AP 23/07/2013",
-      "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
-      "id": "procon-739-1",
-      "model": "PICCOLINA",
-      "yearsText": "CADEIRA PARA TRANSPORTE DE CRIANÇAS EM VEÍCULOS",
-      "affectedVehiclesText": "117.193"
-    },
-    {
-      "brand": "BURIGOTTO",
-      "manufacturerNotice": "AP 23/07/2013",
-      "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
-      "id": "procon-738-1",
-      "model": "TRI FIX K",
-      "yearsText": "CADEIRA PARA TRANSPORTE DE CRIANÇAS EM VEÍCULOS",
-      "affectedVehiclesText": "5.119"
-    },
-    {
-      "brand": "BURIGOTTO",
-      "manufacturerNotice": "AP 23/07/2013",
-      "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
-      "id": "procon-738-2",
-      "model": "NAVETTA XL",
-      "yearsText": "CADEIRA PARA TRANSPORTE DE CRIANÇAS EM VEÍCULOS",
-      "affectedVehiclesText": "5.119"
-    },
-    {
-      "brand": "BURIGOTTO",
-      "manufacturerNotice": "AP 23/07/2013",
-      "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
-      "id": "procon-738-3",
-      "model": "BERÇO NEONATO",
-      "yearsText": "CADEIRA PARA TRANSPORTE DE CRIANÇAS EM VEÍCULOS",
-      "affectedVehiclesText": "5.119"
     },
     {
       "brand": "JEEP",
@@ -27452,15 +27389,6 @@
       "id": "procon-580-1",
       "model": "KANGOO EXPRESS",
       "yearsText": "VEÍCULOS DE PASSEIO E UTILITÁRIOS LEVES",
-      "affectedVehiclesText": "NI"
-    },
-    {
-      "brand": "HDSP COMÉRCIO DE VEÍCULOS",
-      "announcementDate": "11/05/2011",
-      "manufacturerNotice": "AP 81.005.170-2",
-      "sourceUrl": "https://sistemas.procon.sp.gov.br/recall/menu2/menu.php?relatorios",
-      "id": "procon-536",
-      "model": "HDSP COMÉRCIO DE VEÍCULOS LTDA",
       "affectedVehiclesText": "NI"
     },
     {

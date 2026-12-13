@@ -8,7 +8,7 @@ import {
   type RecallDatasetMeta,
 } from "./recall";
 import { parseCsvText, parseXlsxBuffer, rowsToCampaigns } from "./recall-import";
-import { parseProconReportHtml, parseProconResumoHtml, parseUltimasDezHtml, proconCampaignsToRecall } from "./recall-procon";
+import { isVehicleSegment, parseProconReportHtml, parseProconResumoHtml, parseUltimasDezHtml, proconCampaignsToRecall } from "./recall-procon";
 import { OFFICIAL_BRAND_RECALL_LINKS, RECALL_SOURCES } from "./recall-sources";
 import { groupCampaignsByBrand, groupCampaignsByModel, recallBrandUrl, recallModelUrl, recallSlug } from "./recall-seo";
 import brandSprite from "./brand-sprite.json";
@@ -269,5 +269,13 @@ describe("SEO programático do recall (marcas/modelos)", () => {
     for (const brand of brands) expect((brandSprite.positions as Record<string, number[]>)[brand.slug]).toBeDefined();
     expect(recallBrandUrl(brands[0]!.slug)).toMatch(/^https:\/\/recall\.consulta\.dev\.br\/marcas\//);
     expect(recallModelUrl(models[0]!.slug)).toMatch(/^https:\/\/recall\.consulta\.dev\.br\/modelos\//);
+  });
+});
+
+describe("filtro de veículos do importador Procon-SP", () => {
+  it("cadeirinhas/carrinhos de bebê não são veículos, mesmo citando veículos no segmento", () => {
+    expect(isVehicleSegment("CADEIRA PARA TRANSPORTE DE CRIANÇAS EM VEÍCULOS")).toBe(false);
+    expect(isVehicleSegment("VEÍCULOS DE PASSEIO E UTILITÁRIOS LEVES")).toBe(true);
+    expect(isVehicleSegment("MOTOCICLETAS")).toBe(true);
   });
 });

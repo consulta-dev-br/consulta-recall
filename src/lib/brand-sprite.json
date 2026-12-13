@@ -2,7 +2,7 @@
   "cell": 112,
   "cols": 8,
   "rows": 7,
-  "total": 56,
+  "total": 52,
   "positions": {
     "bmw-automoveis": [
       0,
@@ -172,60 +172,44 @@
       1,
       5
     ],
-    "burigotto": [
-      2,
-      5
-    ],
     "ktm": [
-      3,
+      2,
       5
     ],
     "makita": [
-      4,
+      3,
       5
     ],
     "mclaren": [
-      5,
-      5
-    ],
-    "chicco": [
-      6,
-      5
-    ],
-    "galzerano": [
-      7,
+      4,
       5
     ],
     "lifan-motors": [
+      5,
+      5
+    ],
+    "volare": [
+      6,
+      5
+    ],
+    "bmw-motocicletas": [
+      7,
+      5
+    ],
+    "changhe": [
       0,
       6
     ],
-    "volare": [
+    "daewoo": [
       1,
       6
     ],
-    "bmw-motocicletas": [
+    "jac": [
       2,
       6
     ],
-    "changhe": [
-      3,
-      6
-    ],
-    "daewoo": [
-      4,
-      6
-    ],
-    "hdsp-comercio-de-veiculos": [
-      5,
-      6
-    ],
-    "jac": [
-      6,
-      6
-    ],
     "stihl": [
-      7,
+      3,
       6
     ]
   }

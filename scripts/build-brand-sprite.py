@@ -121,6 +121,23 @@ def fetch_commons_logo(brand_name: str) -> Image.Image | None:
 
 
 DIRECT_LOGOS = {
+    "jaguar": (
+        "https://s2-g1.glbimg.com/kdvi7nc3C8RSRvboLIi5djNhfjY=/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/3/o/rulqrTSf61hd1ooDvKhA/jaguar-logo-1024x576.webp",
+        "raw",
+    ),
+    "aston-martin": (
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYwwVwOxMmHuS7-xi3FBR0UG2ex0ng5SmotY3GMSO5LA&s=10",
+        "raw",
+    ),
+    "troller": (
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9jF42ZuFDvEGedVxGN9fDpLdem3iXpTeWJP9egyI5vg&s=10",
+        "raw",
+    ),
+    "changhe": (
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQomPaUQCg2FYIHO6SLvHkbF9j8I34p5el_kXA51kD9A&s=10",
+        "raw",
+    ),
+
     "galzerano": ("https://www.galzerano.com.br/wp-content/uploads/Logotipo.webp", "raw"),
     "burigotto": (
         "https://www.burigotto.com/static/version1796200806/frontend/PegPerego/burigotto/pt_BR/images/logo.svg",
@@ -131,6 +148,14 @@ DIRECT_LOGOS = {
 
 def fetch_direct_logo(slug: str) -> Image.Image | None:
     """Logo oficial em URL direta conhecida (site/Wikipedia), por slug."""
+    local = ROOT / "scripts" / "assets" / f"{slug}.png"
+    if local.exists():
+        try:
+            img = Image.open(local)
+            img.load()
+            return _usable(img.convert("RGBA"), 40)
+        except Exception:
+            pass
     if slug == "stihl":
         try:
             req = urllib.request.Request(
@@ -236,7 +261,7 @@ def main() -> None:
         col, row = index % COLS, index // COLS
         positions[slug] = [col, row]
         domain = DOMAINS.get(slug)
-        logo = None if slug in {"changhe", "hdsp-comercio-de-veiculos"} else (fetch_direct_logo(slug) or (fetch_logo(domain, name) if domain else fetch_commons_logo(name)))
+        logo = None if slug in {"hdsp-comercio-de-veiculos"} else (fetch_direct_logo(slug) or (fetch_logo(domain, name) if domain else fetch_commons_logo(name)))
         tile = Image.new("RGBA", (CELL, CELL), (255, 255, 255, 255))
         if logo is not None:
             with_logo += 1

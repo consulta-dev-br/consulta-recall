@@ -121,6 +121,9 @@ export function parseProconReportHtml(html: string, mediaCampaign: boolean): Pro
 const VEHICLE_SEGMENT = /(ve[ií]culos|motos|motocicletas|autom[oó]veis|utilit[aá]rios)/i;
 
 export function isVehicleSegment(segment: string): boolean {
+  const normalized = normalizeModelText(segment);
+  // Cadeirinhas/carrinhos de bebê citam "veículos" no segmento, mas não são veículos.
+  if (/CADEIRA|CARRINHO|BERCO|TRANSPORTE DE CRIANCAS/.test(normalized)) return false;
   return VEHICLE_SEGMENT.test(segment);
 }
 
