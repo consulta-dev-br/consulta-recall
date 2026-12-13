@@ -90,22 +90,45 @@ export default async function RecallPage() {
       </header>
 
       {/* Hero no padrão das landings Consulta (Autofill): copy + leitor de CRLV-e */}
-      <section className="container mx-auto flex max-w-6xl flex-col gap-8 px-4 pb-14 pt-8 sm:px-8 sm:pt-12 lg:grid lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-10">
-        <div className="space-y-4 lg:col-start-1">
-          <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 text-xs font-bold text-accent">
-            <Database className="h-3.5 w-3.5" aria-hidden="true" /> Grátis · recall.consulta.dev.br
-          </span>
-          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+      <section className="relative overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-accent/15 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-24 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
+        <svg aria-hidden="true" className="pointer-events-none absolute -right-6 bottom-6 h-44 w-44 rotate-6 opacity-[0.08] sm:h-56 sm:w-56" viewBox="0 0 120 120" fill="currentColor">
+          {Array.from({ length: 144 }, (_, i) => {
+            const x = i % 12; const y = Math.floor(i / 12);
+            const on = ((x * 7 + y * 13 + x * y) % 5) < 2 || (x < 3 && y < 3) || (x > 8 && y < 3) || (x < 3 && y > 8);
+            return on ? <rect key={i} x={x * 10} y={y * 10} width="8" height="8" /> : null;
+          })}
+        </svg>
+        <div className="container relative mx-auto max-w-4xl px-4 pb-16 pt-12 text-center sm:px-8 sm:pt-20">
+        <div className="space-y-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Grátis · Base oficial Procon-SP · desde 2002</p>
+          <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl">
             API Nacional de Recall de Veículos
           </h1>
-          <p className="text-lg font-semibold text-foreground sm:text-xl">Seu veículo tem recall aberto?</p>
+          <p className="text-balance text-lg font-medium text-foreground sm:text-xl">Seu veículo tem recall aberto?</p>
         </div>
         {/* No mobile o scan/busca vem antes do texto corrido; no desktop fica à direita */}
-        <div className="lg:col-start-2 lg:row-start-1 lg:row-end-3">
+        <div className="mx-auto mt-9 w-full max-w-2xl text-left">
           <RecallChecker autofillConfiguration={autofillConfiguration} />
         </div>
-        <div className="space-y-5 lg:col-start-1">
-          <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3" aria-label="Principais marcas">
+            {groupCampaignsByBrand().slice(0, 12).map((brand) => (
+              <Link key={brand.slug} href={`/marcas/${brand.slug}`} title={`Recall ${brand.name}`} className="rounded-xl transition-transform hover:scale-105">
+                <BrandTile slug={brand.slug} size={52} />
+              </Link>
+            ))}
+            <Link href="/marcas" className="text-xs font-bold text-accent underline">ver todas as marcas</Link>
+          </div>
+
+        </div>
+      </section>
+
+      <section aria-label="Números da base" className="border-y border-border/50 bg-card/30 py-8">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-8">
+          <div className="mx-auto max-w-3xl space-y-5 text-center">
+            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Consulta gratuita, com fonte oficial</h2>
+                  <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Transformamos o Sistema de Acompanhamento de Recall do <strong className="text-foreground">Procon-SP</strong> — campanhas de veículos
             de todo o Brasil desde 2002 — numa API aberta. Consulte por modelo, ano ou chassi, ou leia o QR do CRLV-e com o
             Consulta Autofill e veja marca, modelo e ano preenchidos na hora.
@@ -121,19 +144,12 @@ export default async function RecallPage() {
             </li>
             <li className="flex gap-2.5">
               <FileJson2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <span><strong className="text-foreground">Base oficial:</strong> {stats.vehicleCampaigns.toLocaleString("pt-BR")} campanhas de veículos · {groupCampaignsByBrand().length} marcas · {groupCampaignsByModel().length} modelos, desde 2002.</span>
+              <span><strong className="text-foreground">Base oficial:</strong> campanhas comunicadas pelas montadoras ao Procon-SP, com fonte e data em cada resposta.</span>
             </li>
           </ul>
-          <p className="text-sm text-muted-foreground">
-            Base atual: <strong className="text-foreground">{stats.importedAt ? `${stats.vehicleCampaigns} campanhas de veículos` : "ainda não importada neste ambiente"}</strong>
-            {stats.importedAt ? ` · versão ${stats.baseVersion}` : ""} · fonte:{" "}
-            <a className="font-semibold text-accent underline" href={stats.sourceUrl} target="_blank" rel="noreferrer">Sistema de Acompanhamento de Recall do Procon-SP</a>.
-          </p>
-        </div>
-      </section>
 
-      <section aria-label="Números da base" className="border-y border-border/50 bg-card/30 py-8">
-        <div className="container mx-auto max-w-6xl px-4 sm:px-8">
+          </div>
+
           <dl className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
             <div>
               <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Campanhas de veículos</dt>
@@ -160,45 +176,9 @@ export default async function RecallPage() {
               Leitura para frotas <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3" aria-label="Principais marcas">
-            {groupCampaignsByBrand().slice(0, 12).map((brand) => (
-              <Link key={brand.slug} href={`/marcas/${brand.slug}`} title={`Recall ${brand.name}`} className="rounded-xl transition-transform hover:scale-105">
-                <BrandTile slug={brand.slug} size={52} />
-              </Link>
-            ))}
-            <Link href="/marcas" className="text-xs font-bold text-accent underline">ver todas as marcas</Link>
-          </div>
           <p className="mt-3 text-center text-[11px] text-muted-foreground">Fontes oficiais das montadoras via Sistema de Acompanhamento de Recall do Procon-SP · base {stats.baseVersion}</p>
         </div>
       </section>
-
-      {latestCampaigns.length > 0 ? (
-        <section className="border-y border-border/50 bg-card/30 py-12 sm:py-14" aria-labelledby="ultimas-campanhas">
-          <div className="container mx-auto max-w-4xl px-4 sm:px-8">
-            <h2 id="ultimas-campanhas" className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-              Últimas campanhas de veículos
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Publicadas pelo Sistema de Acompanhamento de Recall do Procon-SP (popup de últimas dez campanhas), filtradas para veículos.
-            </p>
-            <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
-              {latestCampaigns.map((campaign) => (
-                <li key={campaign.proconId} className="flex flex-col gap-1.5 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 sm:px-5">
-                  <span className="order-1 min-w-0 flex-1 text-[15px] font-semibold leading-snug text-foreground sm:order-2 sm:truncate sm:text-sm" title={campaign.legalName}>{campaign.legalName}</span>
-                  <span className="order-2 flex flex-wrap items-center gap-x-2 gap-y-1 sm:contents">
-                    <time className="shrink-0 rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-bold text-accent sm:order-1">{campaign.date}</time>
-                    <span className="text-xs text-muted-foreground sm:order-3">campanha nº {campaign.proconId} no Procon-SP</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              Campanhas de outros produtos que estejam entre as dez últimas do Procon-SP não aparecem aqui: esta API cobre somente veículos.{" "}
-              <a className="font-semibold text-accent underline" href="#recall-form">Consultar meu veículo</a>
-            </p>
-          </div>
-        </section>
-      ) : null}
 
       <section className="border-b border-border/50 bg-card/30 py-14 sm:py-16" aria-labelledby="como-funciona">
         <div className="container mx-auto grid max-w-6xl gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:items-center">
@@ -233,6 +213,34 @@ export default async function RecallPage() {
           </ol>
         </div>
       </section>
+
+      {latestCampaigns.length > 0 ? (
+        <section className="border-y border-border/50 bg-card/30 py-12 sm:py-14" aria-labelledby="ultimas-campanhas">
+          <div className="container mx-auto max-w-4xl px-4 sm:px-8">
+            <h2 id="ultimas-campanhas" className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+              Últimas campanhas de veículos
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Publicadas pelo Sistema de Acompanhamento de Recall do Procon-SP (popup de últimas dez campanhas), filtradas para veículos.
+            </p>
+            <ul className="mt-6 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-background">
+              {latestCampaigns.map((campaign) => (
+                <li key={campaign.proconId} className="flex flex-col gap-1.5 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1 sm:px-5">
+                  <span className="order-1 min-w-0 flex-1 text-[15px] font-semibold leading-snug text-foreground sm:order-2 sm:truncate sm:text-sm" title={campaign.legalName}>{campaign.legalName}</span>
+                  <span className="order-2 flex flex-wrap items-center gap-x-2 gap-y-1 sm:contents">
+                    <time className="shrink-0 rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-bold text-accent sm:order-1">{campaign.date}</time>
+                    <span className="text-xs text-muted-foreground sm:order-3">campanha nº {campaign.proconId} no Procon-SP</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              Campanhas de outros produtos que estejam entre as dez últimas do Procon-SP não aparecem aqui: esta API cobre somente veículos.{" "}
+              <a className="font-semibold text-accent underline" href="#recall-form">Consultar meu veículo</a>
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       {/* Para quem é + desenvolvedores (detalhes técnicos em /docs) */}
       <section className="py-14 sm:py-20" aria-labelledby="para-quem">
@@ -270,18 +278,18 @@ export default async function RecallPage() {
             </article>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-accent/30 bg-accent/5 p-6 text-center sm:flex-row sm:text-left">
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-3xl bg-foreground p-6 text-center sm:flex-row sm:p-8 sm:text-left">
             <div>
-              <h3 className="text-lg font-extrabold text-foreground">Pronto para integrar?</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <h3 className="text-lg font-semibold text-background">Pronto para integrar?</h3>
+              <p className="mt-1 text-sm leading-relaxed text-background/70">
                 Exemplos completos (REST, widget e MCP), limites e formato de resposta na página de desenvolvedores.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/developers" className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90">
+              <Link href="/developers" className="inline-flex items-center justify-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-background/85">
                 <FileJson2 className="h-4 w-4" aria-hidden="true" /> Documentação da API
               </Link>
-              <Link href="/developers#mcp" className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary">
+              <Link href="/developers#mcp" className="inline-flex items-center justify-center gap-2 rounded-full border border-background/30 px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-background/10">
                 MCP público
               </Link>
             </div>
@@ -301,7 +309,7 @@ export default async function RecallPage() {
               ["E se der positivo? O que eu faço?", "Procure uma concessionária da marca: o reparo de recall é gratuito. Guarde o comprovante — ele acompanha o veículo nas próximas transferências."],
               ["Tenho frota/locadora ou sou desenvolvedor. Como integro?", "Use a API aberta e o MCP público na documentação para desenvolvedores, ou a leitura de CRLV-e em escala do Consulta Autofill para frotas."],
             ].map(([q, a]) => (
-              <details key={q} className="rounded-xl border border-border bg-background px-4 py-3">
+              <details key={q} className="border-b border-border px-1 py-4">
                 <summary className="cursor-pointer text-sm font-bold text-foreground">{q}</summary>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a}</p>
               </details>

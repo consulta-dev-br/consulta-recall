@@ -159,30 +159,24 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
       ) : null}
 
       {/* Card no mesmo padrão visual do hero do Consulta Autofill */}
-      <div className="rounded-2xl border border-border bg-card p-1.5 shadow-2xl shadow-foreground/10">
-        <form id="recall-form" onSubmit={submit} className="rounded-[.85rem] bg-secondary/30 p-4 sm:p-5">
-          <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
-            <div>
-              <p className="text-sm font-extrabold text-foreground">Verifique pelo CRLV-e</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">Leia o QR oficial do documento ou digite os dados do veículo</p>
-            </div>
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-1 text-[10px] font-bold text-accent"><ShieldCheck className="h-3.5 w-3.5" /> Seguro</span>
+      <div className="rounded-[28px] border border-border bg-card shadow-[0_1px_2px_rgba(12,18,34,0.06),0_12px_32px_rgba(12,18,34,0.10)]">
+        <form id="recall-form" onSubmit={submit} className="px-5 py-6 sm:px-8 sm:py-7">
+          <div className="text-center">
+            <p className="text-xl font-semibold tracking-tight text-foreground">Verifique pelo CRLV-e</p>
+            <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">Leia o QR oficial do documento — ou digite os dados do veículo</p>
           </div>
 
           {/* Scan do CRLV-e — sempre visível, igual ao hero do Autofill */}
-          <div className="mt-4 flex flex-col gap-3 rounded-xl border border-accent/25 bg-accent/5 p-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between">
-            <div className="min-w-0">
-              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold text-foreground"><CarFront className="h-4 w-4 text-accent" aria-hidden="true" /> Novo veículo · CRLV-e</p>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">Use a câmera para ler o QR oficial e preencher marca/modelo e ano automaticamente.</p>
-            </div>
+          <div className="mt-6 text-center">
             <button
               type="button"
               onClick={openScanner}
-              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2.5 text-xs font-extrabold text-accent-foreground shadow-sm transition hover:bg-accent/90 min-[480px]:w-auto"
+              className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-base font-extrabold text-accent-foreground shadow-lg shadow-accent/25 transition hover:bg-accent/90"
             >
               {autofillConfiguration && !scannerReady ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Camera className="h-4 w-4" aria-hidden="true" />}
               Abrir câmera
             </button>
+            <p className="mx-auto mt-3 flex max-w-sm items-center justify-center gap-1.5 text-xs leading-relaxed text-muted-foreground"><CarFront className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Use a câmera para ler o QR oficial e preencher marca/modelo e ano automaticamente.</p>
           </div>
           {scanNotice ? <p className="mt-3 rounded-lg border border-border bg-background px-3 py-2 text-[11px] leading-relaxed text-muted-foreground" role="status">{scanNotice}</p> : null}
 
@@ -190,12 +184,12 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
             type="button"
             aria-expanded={showManual}
             onClick={() => setShowManual((v) => !v)}
-            className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-accent"
+            className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-1.5 text-xs font-bold text-accent"
           >
             Sem o CRLV-e agora? Digite os dados do veículo <span aria-hidden="true" className={`transition-transform ${showManual ? "rotate-180" : ""}`}>▾</span>
           </button>
           {showManual ? (
-          <div className="mt-4 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2">
             <label className="col-span-2">
               <span className="mb-1 block text-[10px] font-bold text-foreground">Modelo do veículo</span>
               <input id="recall-model" name="modelo" className={inputClass} placeholder="Ex.: Gol, Onix, Hilux…" value={model} onChange={(e) => setModel(e.target.value)} />
@@ -216,11 +210,11 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
 
           ) : null}
 
-          <button type="submit" disabled={loading} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90 disabled:opacity-60 sm:w-auto">
+          <button type="submit" disabled={loading} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-base font-semibold text-background shadow transition-colors hover:bg-foreground/85 disabled:opacity-60">
             {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
             Consultar recall
           </button>
-          <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
             A foto fica no seu aparelho. Só os dados do veículo seguem para a consulta — sem cadastro, sem guardar seu documento.
           </p>
         </form>
