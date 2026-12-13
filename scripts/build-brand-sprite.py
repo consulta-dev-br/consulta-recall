@@ -210,6 +210,58 @@ def fetch_direct_logo(slug: str) -> Image.Image | None:
         return None
 
 
+def _open_browser(url: str):
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+            "Accept": "image/avif,image/webp,image/png,*/*",
+        },
+    )
+    return urllib.request.urlopen(req, timeout=15)
+
+
+def fetch_listcarbrands(slug: str, brand_name: str) -> Image.Image | None:
+    """Logo em alta da galeria listcarbrands.com (página '<marca>-logo')."""
+    base = re.sub(r"-(automoveis|motocicletas)$", "", slug)
+    if base == "mercedes-bens":
+        base = "mercedes-benz"
+    variants = []
+    for v in [base, slug, slugify(brand_name), slugify(brand_name).split("-")[0]]:
+        if v and v not in variants:
+            variants.append(v)
+    for variant in variants:
+        try:
+            with _open_browser(f"https://listcarbrands.com/{variant}-logo/") as resp:
+                html = resp.read().decode("utf-8", "ignore")
+        except Exception:
+            continue
+        urls = re.findall(r'src="(https://listcarbrands\.com/wp-content/uploads/[^"]+)"', html)
+        scored = []
+        for url in urls:
+            fname = url.rsplit("/", 1)[-1].lower()
+            if "logo" not in fname or "history" in fname or "listcar" in fname:
+                continue
+            m = re.search(r"-(\d+)x\d+\.(png|jpe?g|webp)$", fname)
+            width = int(m.group(1)) if m else 600
+            token = variant.split("-")[0]
+            score = width + (500 if fname.startswith(token) else 0)
+            scored.append((score, url))
+        scored.sort(reverse=True)
+        for _score, url in scored[:2]:
+            try:
+                with _open_browser(url) as resp:
+                    data = resp.read()
+                img = Image.open(io.BytesIO(data))
+                img.load()
+                usable = _usable(img.convert("RGBA"), 120)
+                if usable:
+                    return usable
+            except Exception:
+                continue
+    return None
+
+
 def fetch_logo(domain: str, brand_name: str = "") -> Image.Image | None:
     hosts = [domain] if domain.startswith("www.") else [domain, f"www.{domain}"]
     for host in hosts:
