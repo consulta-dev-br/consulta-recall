@@ -37,6 +37,7 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [scanNotice, setScanNotice] = useState("");
+  const [showManual, setShowManual] = useState(false);
   const [result, setResult] = useState<RecallResultView | null>(null);
   const [scannerReady, setScannerReady] = useState(false);
   const scannerRef = useRef<ScannerElement | null>(null);
@@ -90,6 +91,7 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
       if (ano) setYear(ano.replace(/\D/g, "").slice(0, 4));
       setError("");
       setScanNotice("");
+      setShowManual(true);
     };
     scanner.addEventListener("consulta:ready", onReady);
     scanner.addEventListener("consulta:error", onError);
@@ -184,6 +186,15 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
           </div>
           {scanNotice ? <p className="mt-3 rounded-lg border border-border bg-background px-3 py-2 text-[11px] leading-relaxed text-muted-foreground" role="status">{scanNotice}</p> : null}
 
+          <button
+            type="button"
+            aria-expanded={showManual}
+            onClick={() => setShowManual((v) => !v)}
+            className="mt-3 inline-flex min-h-10 items-center gap-1.5 text-xs font-bold text-accent"
+          >
+            Sem o CRLV-e agora? Digite os dados do veículo <span aria-hidden="true" className={`transition-transform ${showManual ? "rotate-180" : ""}`}>▾</span>
+          </button>
+          {showManual ? (
           <div className="mt-4 grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
             <label className="col-span-2">
               <span className="mb-1 block text-[10px] font-bold text-foreground">Modelo do veículo</span>
@@ -195,20 +206,22 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
             </label>
             <label>
               <span className="mb-1 block text-[10px] font-bold text-foreground">Ano de fabricação</span>
-              <input id="recall-year" name="ano" inputMode="numeric" className={inputClass} placeholder="2021" value={year} onChange={(e) => setYear(e.target.value.replace(/[^\d]/g, "").slice(0, 4))} />
+              <input id="recall-year" name="ano" inputMode="numeric" className={inputClass} placeholder="Ex.: 2021" value={year} onChange={(e) => setYear(e.target.value.replace(/[^\d]/g, "").slice(0, 4))} />
             </label>
             <label className="col-span-2">
               <span className="mb-1 block text-[10px] font-bold text-foreground">Chassi (VIN) <span className="font-normal text-muted-foreground">— opcional, 17 caracteres</span></span>
-              <input id="recall-vin" name="chassi" className={`${inputClass} uppercase tracking-wider`} placeholder="9BWZZZ377VT004251" value={vin} onChange={(e) => setVin(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17))} />
+              <input id="recall-vin" name="chassi" className={`${inputClass} uppercase tracking-wider`} placeholder="Digite os 17 caracteres do chassi" value={vin} onChange={(e) => setVin(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17))} />
             </label>
           </div>
+
+          ) : null}
 
           <button type="submit" disabled={loading} className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90 disabled:opacity-60 sm:w-auto">
             {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
             Consultar recall
           </button>
           <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
-            O scanner abre em um card do Consulta Autofill. A imagem fica no dispositivo; somente o conteúdo técnico do QR segue pela ponte segura para a leitura — a chave nunca vai ao navegador.
+            A foto fica no seu aparelho. Só os dados do veículo seguem para a consulta — sem cadastro, sem guardar seu documento.
           </p>
         </form>
       </div>

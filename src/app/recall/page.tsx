@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Camera, Database, FileJson2, ScanLine, ShieldAlert } from "lucide-react";
-import { CopyCodeButton } from "@/components/CopyCodeButton";
 import { RecallChecker } from "@/components/RecallChecker";
 import { RecallMobileMenu } from "@/components/RecallMobileMenu";
 import { headers } from "next/headers";
@@ -9,6 +8,8 @@ import { getPublicAutofillConfigurationForHost, publicAutofillPublicConfiguratio
 import { proconIdFromCampaignId } from "@/lib/recall-procon";
 import { fetchLatestProconCampaigns } from "@/lib/recall-procon-live";
 import { recallDataset, recallStats } from "@/lib/recall";
+import { BrandTile } from "@/components/BrandTile";
+import { groupCampaignsByBrand, groupCampaignsByModel } from "@/lib/recall-seo";
 import { createPageMetadata, serializeJsonLd } from "@/lib/seo";
 
 export const RECALL_PUBLIC_URL = "https://recall.consulta.dev.br";
@@ -31,66 +32,6 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-function CodeBlock({ id, title, code }: { id: string; title: string; code: string }) {
-  return (
-    <div className="overflow-hidden rounded-xl border border-border bg-background text-left shadow-sm">
-      <div className="flex items-center justify-between border-b border-border bg-card px-4 py-2">
-        <span className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{title}</span>
-        <CopyCodeButton targetId={id} />
-      </div>
-      <pre id={id} className="overflow-x-auto p-4 text-[11px] leading-relaxed text-foreground sm:text-[13px]">{code}</pre>
-    </div>
-  );
-}
-
-const EXAMPLE_GET = `curl "https://recall.consulta.dev.br/api/v1/recall/check?model=Hilux&year=2019"`;
-
-const EXAMPLE_POST = `curl -X POST "https://recall.consulta.dev.br/api/v1/recall/check" \\
-  -H "Content-Type: application/json" \\
-  -d '{"brand": "Toyota", "model": "Hilux", "modelYear": 2019, "vin": "8AJDY22GFF7007651"}'`;
-
-const EXAMPLE_RESPONSE = `{
-  "success": true,
-  "data": {
-    "status": "confirmed",          // confirmed | possible | no_match_in_base
-    "confidence": "high",           // high | medium | low | none
-    "matches": [
-      {
-        "level": 1,                 // 1 chassi · 2 modelo+ano · 3 modelo
-        "confidence": "high",
-        "reason": "Chassi ... dentro do padrão declarado no texto completo da campanha (Procon-SP)",
-        "campaign": { "id": "procon-1543-1", "brand": "TOYOTA", "model": "PICAPE HILUX" }
-      }
-    ],
-    "coverage": {
-      "source": "Fundação Procon-SP — Sistema de Acompanhamento de Recall ...",
-      "baseVersion": "2026-12-12",
-      "vehicleCampaigns": 1499,
-      "scopeNote": "Base importada em ... com 1499 campanhas de veículos (de 2317 no total na fonte)."
-    },
-    "disclaimer": "Ausência de casamento nesta base não significa ausência de recall ..."
-  }
-}`;
-
-const EXAMPLE_MCP = `// MCP público (Streamable HTTP, sem chave) — para clientes MCP/LLM:
-{
-  "mcpServers": {
-    "consulta-recall": { "url": "https://recall.consulta.dev.br/mcp" }
-  }
-}
-// Tools: check_recall {vin?, brand?, model?, modelYear?}
-//        recall_stats {} | list_brands {limit?} | list_campaigns {brand?, model?, limit?, offset?}`;
-
-const EXAMPLE_WIDGET = `// Widget mínimo: chame a API do seu backend ou direto do navegador (CORS aberto)
-const res = await fetch(
-  "https://recall.consulta.dev.br/api/v1/recall/check?brand=" +
-  encodeURIComponent(brand) + "&model=" + encodeURIComponent(model)
-);
-const { data } = await res.json();
-
-if (data.status === "confirmed")      showBadge("Recall encontrado — ver campanha");
-else if (data.status === "possible")  showBadge("Possível campanha — confirme na montadora");
-else                                  showBadge("Nenhuma campanha desta base casou"); // nunca "sem recall"`;
 
 export default async function RecallPage() {
   let autofillConfiguration = null;
@@ -132,17 +73,17 @@ export default async function RecallPage() {
             { href: "#como-funciona", label: "Como funciona" },
             { href: "/marcas", label: "Marcas" },
             { href: "/modelos", label: "Modelos" },
-            { href: "#api-docs", label: "API" },
-            { href: "#mcp", label: "MCP público" },
+            { href: "/docs", label: "API" },
+            { href: "/docs#mcp", label: "MCP público" },
             { href: "https://consulta.dev.br", label: "consulta.dev.br", external: true },
           ]} />
           <nav className="hidden items-center gap-6 text-xs font-semibold text-muted-foreground md:flex" aria-label="Produto">
-            <a href="#recall-form" className="hover:text-foreground">Consultar</a>
+            <a href="#recall-form" className="inline-flex min-h-10 items-center rounded-full bg-accent px-4 text-xs font-extrabold text-accent-foreground">Consultar</a>
             <a href="#como-funciona" className="hover:text-foreground">Como funciona</a>
             <Link href="/marcas" className="hover:text-foreground">Marcas</Link>
             <Link href="/modelos" className="hover:text-foreground">Modelos</Link>
-            <a href="#api-docs" className="hover:text-foreground">API</a>
-            <a href="#mcp" className="hover:text-foreground">MCP</a>
+            <Link href="/docs" className="hover:text-foreground">API</Link>
+            <Link href="/docs#mcp" className="hover:text-foreground">MCP</Link>
             <a href="https://consulta.dev.br" className="hover:text-foreground">consulta.dev.br</a>
           </nav>
         </div>
@@ -172,7 +113,7 @@ export default async function RecallPage() {
           <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
             <li className="flex gap-2.5">
               <Camera className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <span><strong className="text-foreground">Leitura de CRLV-e:</strong> o mesmo leitor do Consulta Autofill, com a chave sempre no servidor.</span>
+              <span><strong className="text-foreground">Leitura de CRLV-e:</strong> o mesmo leitor do Consulta Autofill — a foto fica no seu aparelho.</span>
             </li>
             <li className="flex gap-2.5">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
@@ -180,7 +121,7 @@ export default async function RecallPage() {
             </li>
             <li className="flex gap-2.5">
               <FileJson2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <span><strong className="text-foreground">API aberta:</strong> sem chave, CORS liberado para widgets, limite por IP (plano Pro eleva o teto).</span>
+              <span><strong className="text-foreground">Base oficial:</strong> {stats.vehicleCampaigns.toLocaleString("pt-BR")} campanhas de veículos · {groupCampaignsByBrand().length} marcas · {groupCampaignsByModel().length} modelos, desde 2002.</span>
             </li>
           </ul>
           <p className="text-sm text-muted-foreground">
@@ -188,6 +129,46 @@ export default async function RecallPage() {
             {stats.importedAt ? ` · versão ${stats.baseVersion}` : ""} · fonte:{" "}
             <a className="font-semibold text-accent underline" href={stats.sourceUrl} target="_blank" rel="noreferrer">Sistema de Acompanhamento de Recall do Procon-SP</a>.
           </p>
+        </div>
+      </section>
+
+      <section aria-label="Números da base" className="border-y border-border/50 bg-card/30 py-8">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-8">
+          <dl className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Campanhas de veículos</dt>
+              <dd className="mt-1 text-2xl font-extrabold text-foreground sm:text-3xl">{stats.vehicleCampaigns.toLocaleString("pt-BR")}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Marcas</dt>
+              <dd className="mt-1 text-2xl font-extrabold text-foreground sm:text-3xl">{groupCampaignsByBrand().length}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Modelos</dt>
+              <dd className="mt-1 text-2xl font-extrabold text-foreground sm:text-3xl">{groupCampaignsByModel().length}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Base oficial desde</dt>
+              <dd className="mt-1 text-2xl font-extrabold text-foreground sm:text-3xl">2002</dd>
+            </div>
+          </dl>
+          <div className="mx-auto mt-8 flex max-w-3xl flex-col items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-accent/5 px-5 py-4 text-center sm:flex-row sm:text-left">
+            <p className="text-sm leading-relaxed text-foreground">
+              <strong>Tem frota ou locadora?</strong> <span className="text-muted-foreground">Leia o QR do CRLV-e em escala com o Consulta Autofill — sem digitar marca, modelo e ano.</span>
+            </p>
+            <Link href="/solucoes/gestao-de-frotas-com-crlv" className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90">
+              Leitura para frotas <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3" aria-label="Principais marcas">
+            {groupCampaignsByBrand().slice(0, 12).map((brand) => (
+              <Link key={brand.slug} href={`/marcas/${brand.slug}`} title={`Recall ${brand.name}`} className="rounded-xl transition-transform hover:scale-105">
+                <BrandTile slug={brand.slug} size={52} />
+              </Link>
+            ))}
+            <Link href="/marcas" className="text-xs font-bold text-accent underline">ver todas as marcas</Link>
+          </div>
+          <p className="mt-3 text-center text-[11px] text-muted-foreground">Fontes oficiais das montadoras via Sistema de Acompanhamento de Recall do Procon-SP · base {stats.baseVersion}</p>
         </div>
       </section>
 
@@ -253,56 +234,83 @@ export default async function RecallPage() {
         </div>
       </section>
 
-      {/* API: descrição completa com exemplos */}
-      <section className="py-14 sm:py-20" aria-labelledby="api-docs">
-        <div className="container mx-auto max-w-4xl px-4 sm:px-8">
+      {/* Para quem é + desenvolvedores (detalhes técnicos em /docs) */}
+      <section className="py-14 sm:py-20" aria-labelledby="para-quem">
+        <div className="container mx-auto max-w-6xl px-4 sm:px-8">
           <div className="text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-accent">API aberta e gratuita</span>
-            <h2 id="api-docs" className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              Uma chamada e você sabe em que nível confiar.
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-accent">Para quem é</span>
+            <h2 id="para-quem" className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+              Segurança em cada etapa da jornada do veículo.
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">GET /api/v1/recall/check</code> e{" "}
-              <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">POST /api/v1/recall/check</code> em{" "}
-              <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">recall.consulta.dev.br</code> — sem chave, parâmetros{" "}
-              <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">vin</code>/<code className="rounded bg-secondary px-1.5 py-0.5 text-sm">chassi</code>,{" "}
-              <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">brand</code>/<code className="rounded bg-secondary px-1.5 py-0.5 text-sm">marca</code>,{" "}
-              <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">model</code>/<code className="rounded bg-secondary px-1.5 py-0.5 text-sm">modelo</code>,{" "}
-              <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">year</code>/<code className="rounded bg-secondary px-1.5 py-0.5 text-sm">ano</code>.
-              Limite de 60/min por IP (chave Pro eleva para 600/min). Estatísticas públicas em{" "}
-              <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">GET /api/v1/recall/stats</code>.
-            </p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            <article className="rounded-2xl border border-border bg-card p-6">
+              <h3 className="text-base font-extrabold text-foreground">Para quem tem ou vai comprar um veículo</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Leia o QR do CRLV-e em segundos e descubra se o seu modelo — e, com o chassi, o seu carro específico —
+                está numa campanha de recall aberta. Grátis, sem cadastro.
+              </p>
+              <a href="#recall-form" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent">Consultar agora <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+            </article>
+            <article className="rounded-2xl border border-border bg-card p-6">
+              <h3 className="text-base font-extrabold text-foreground">Para frotas e locadoras</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Selo de recall direto na ficha do veículo, com fonte, data da base e confiança — e leitura do CRLV-e
+                para cadastrar o veículo sem redigitação, via Consulta Autofill.
+              </p>
+              <Link href="/solucoes/gestao-de-frotas-com-crlv" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent">Leitura de CRLV-e para frotas <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </article>
+            <article className="rounded-2xl border border-border bg-card p-6">
+              <h3 className="text-base font-extrabold text-foreground">Para desenvolvedores</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                API REST aberta e <strong className="text-foreground">MCP público</strong> para plugar o recall no seu sistema, widget ou agente —
+                sem chave, com limites claros e resposta sempre atribuída à fonte.
+              </p>
+              <Link href="/docs" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent">Ver API e MCP <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </article>
           </div>
 
-          <div id="mcp" className="mt-10 rounded-2xl border border-accent/30 bg-accent/5 p-5 text-left sm:p-6">
-            <h3 className="text-lg font-extrabold text-foreground">MCP público do recall</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-              Clientes MCP/LLM podem consultar o recall direto em{" "}
-              <code className="rounded bg-background px-1.5 py-0.5 text-xs">https://recall.consulta.dev.br/mcp</code>{" "}
-              (Streamable HTTP, sem chave). Tools: <strong className="text-foreground">check_recall</strong> (chassi/marca/modelo/ano),{" "}
-              <strong className="text-foreground">recall_stats</strong>, <strong className="text-foreground">list_brands</strong> e{" "}
-              <strong className="text-foreground">list_campaigns</strong> — sempre com fonte, versão da base e nível de confiança.
-            </p>
+          <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-accent/30 bg-accent/5 p-6 text-center sm:flex-row sm:text-left">
+            <div>
+              <h3 className="text-lg font-extrabold text-foreground">Pronto para integrar?</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                Exemplos completos (REST, widget e MCP), limites e formato de resposta na página de desenvolvedores.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href="/docs" className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90">
+                <FileJson2 className="h-4 w-4" aria-hidden="true" /> Documentação da API
+              </Link>
+              <Link href="/docs#mcp" className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary">
+                MCP público
+              </Link>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-10 grid gap-5">
-            <CodeBlock id="recall-example-get" title="Consulta rápida (GET)" code={EXAMPLE_GET} />
-            <CodeBlock id="recall-example-post" title="Com chassi (POST)" code={EXAMPLE_POST} />
-            <CodeBlock id="recall-example-response" title="Resposta (resumo)" code={EXAMPLE_RESPONSE} />
-            <CodeBlock id="recall-example-widget" title="Widget no seu sistema" code={EXAMPLE_WIDGET} />
-            <CodeBlock id="recall-example-mcp" title="MCP público" code={EXAMPLE_MCP} />
+      <section className="border-t border-border/50 bg-card/30 py-14 sm:py-16" aria-labelledby="faq">
+        <div className="container mx-auto max-w-3xl px-4 sm:px-8">
+          <h2 id="faq" className="text-center text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Perguntas frequentes</h2>
+          <div className="mt-8 space-y-3">
+            {[
+              ["A consulta é gratuita?", "Sim. A consulta na base do Procon-SP e a leitura do QR do CRLV-e nesta página são gratuitas e sem cadastro."],
+              ["Se não aparecer nada, meu veículo está sem recall?", "Não significa isso. Significa apenas que nenhuma campanha desta base casou com os dados informados. Nunca afirmamos “sem recall”: a confirmação definitiva do chassi é sempre na montadora."],
+              ["Preciso informar o chassi?", "Não. Marca, modelo e ano já mostram campanhas compatíveis; o chassi (17 caracteres) eleva a resposta ao nível mais preciso, porque o texto completo da campanha declara os padrões de chassi afetados."],
+              ["A foto do meu CRLV-e sai do aparelho?", "A imagem fica no seu dispositivo. Somente o conteúdo técnico do QR segue pela ponte segura para a leitura — a chave nunca vai ao navegador."],
+              ["E se der positivo? O que eu faço?", "Procure uma concessionária da marca: o reparo de recall é gratuito. Guarde o comprovante — ele acompanha o veículo nas próximas transferências."],
+              ["Tenho frota/locadora ou sou desenvolvedor. Como integro?", "Use a API aberta e o MCP público na documentação para desenvolvedores, ou a leitura de CRLV-e em escala do Consulta Autofill para frotas."],
+            ].map(([q, a]) => (
+              <details key={q} className="rounded-xl border border-border bg-background px-4 py-3">
+                <summary className="cursor-pointer text-sm font-bold text-foreground">{q}</summary>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
           </div>
-
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href={`${RECALL_PUBLIC_URL}/api/v1/recall/stats`} className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90">
-              <FileJson2 className="h-4 w-4" aria-hidden="true" /> Ver stats da base <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link href="/solucoes/gestao-de-frotas-com-crlv" className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary">
-              Leitura de CRLV-e para frotas
-            </Link>
-            <Link href="/autofill" className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary">
-              Conhecer o Consulta Autofill
-            </Link>
+          <div className="mt-10 text-center">
+            <a href="#recall-form" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90">
+              Consultar meu veículo grátis
+            </a>
           </div>
         </div>
       </section>

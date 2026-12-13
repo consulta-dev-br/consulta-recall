@@ -16,14 +16,14 @@ export function RecallSiteShell({ children }: { children: ReactNode }) {
             { href: "/", label: "Consultar veículo" },
             { href: "/marcas", label: "Marcas" },
             { href: "/modelos", label: "Modelos" },
-            { href: "/#api-docs", label: "API" },
+            { href: "/docs", label: "API" },
             { href: "https://consulta.dev.br", label: "consulta.dev.br", external: true },
           ]} />
           <nav className="hidden items-center gap-6 text-xs font-semibold text-muted-foreground md:flex" aria-label="Produto">
             <Link href="/" className="hover:text-foreground">Consultar</Link>
             <Link href="/marcas" className="hover:text-foreground">Marcas</Link>
             <Link href="/modelos" className="hover:text-foreground">Modelos</Link>
-            <Link href="/#api-docs" className="hover:text-foreground">API</Link>
+            <Link href="/docs" className="hover:text-foreground">API</Link>
           </nav>
         </div>
       </header>
