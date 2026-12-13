@@ -146,16 +146,21 @@ DIRECT_LOGOS = {
 }
 
 
+def fetch_local_asset(slug: str) -> Image.Image | None:
+    """Asset local curado em scripts/assets/<slug>.png (prioridade máxima)."""
+    local = ROOT / "scripts" / "assets" / f"{slug}.png"
+    if not local.exists():
+        return None
+    try:
+        img = Image.open(local)
+        img.load()
+        return _usable(img.convert("RGBA"), 40)
+    except Exception:
+        return None
+
+
 def fetch_direct_logo(slug: str) -> Image.Image | None:
     """Logo oficial em URL direta conhecida (site/Wikipedia), por slug."""
-    local = ROOT / "scripts" / "assets" / f"{slug}.png"
-    if local.exists():
-        try:
-            img = Image.open(local)
-            img.load()
-            return _usable(img.convert("RGBA"), 40)
-        except Exception:
-            pass
     if slug == "stihl":
         try:
             req = urllib.request.Request(
@@ -227,7 +232,7 @@ def fetch_listcarbrands(slug: str, brand_name: str) -> Image.Image | None:
     if base == "mercedes-bens":
         base = "mercedes-benz"
     variants = []
-    for v in [base, slug, slugify(brand_name), slugify(brand_name).split("-")[0]]:
+    for v in [base, slug, slugify(brand_name), slugify(brand_name).split("-")[0], slugify(brand_name).split("-")[-1]]:
         if v and v not in variants:
             variants.append(v)
     for variant in variants:
@@ -245,7 +250,7 @@ def fetch_listcarbrands(slug: str, brand_name: str) -> Image.Image | None:
             m = re.search(r"-(\d+)x\d+\.(png|jpe?g|webp)$", fname)
             width = int(m.group(1)) if m else 600
             token = variant.split("-")[0]
-            score = width + (500 if fname.startswith(token) else 0)
+            score = width + (500 if fname.startswith(token) else 0) + (200 if fname.endswith(".png") else 0)
             scored.append((score, url))
         scored.sort(reverse=True)
         for _score, url in scored[:2]:
@@ -313,7 +318,7 @@ def main() -> None:
         col, row = index % COLS, index // COLS
         positions[slug] = [col, row]
         domain = DOMAINS.get(slug)
-        logo = None if slug in {"hdsp-comercio-de-veiculos"} else (fetch_direct_logo(slug) or (fetch_logo(domain, name) if domain else fetch_commons_logo(name)))
+        logo = None if slug in {"hdsp-comercio-de-veiculos"} else (fetch_local_asset(slug) or fetch_listcarbrands(slug, name) or fetch_direct_logo(slug) or (fetch_logo(domain, name) if domain else fetch_commons_logo(name)))
         tile = Image.new("RGBA", (CELL, CELL), (255, 255, 255, 255))
         if logo is not None:
             with_logo += 1
