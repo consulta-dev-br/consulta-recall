@@ -1,4 +1,4 @@
-"""Gera public/brand-sprite.png (sprite único de logos das marcas) + src/lib/brand-sprite.json.
+"""Gera public/brand-sprite.webp (sprite único de logos das marcas) + src/lib/brand-sprite.json.
 
 Cada marca da base importada do Procon-SP vira um tile de 112x112 num grid de
 8 colunas. A logo real vem do favicon em alta resolução do site oficial da
@@ -324,9 +324,9 @@ def main() -> None:
             tile = monogram_tile(name, slug)
         sprite.alpha_composite(tile, (col * CELL, row * CELL))
 
-    out_png = ROOT / "public/brand-sprite.png"
+    out_png = ROOT / "public/brand-sprite.webp"
     out_png.parent.mkdir(parents=True, exist_ok=True)
-    sprite.convert("RGB").save(out_png, optimize=True)
+    sprite.convert("RGB").save(out_png, "WEBP", quality=85, method=6)
     (ROOT / "src/lib/brand-sprite.json").write_text(
         json.dumps({"cell": CELL, "cols": COLS, "rows": rows, "total": len(groups), "positions": positions}, indent=2) + "\n"
     )
