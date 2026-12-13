@@ -121,6 +121,16 @@ def fetch_commons_logo(brand_name: str) -> Image.Image | None:
 
 
 DIRECT_LOGOS = {
+    # URLs fornecidas para logos especificos (asset local em scripts/assets/ tem prioridade)
+    "lifan-motors": ("https://www.carlogos.org/car-logos/lifan-logo.png", "raw"),
+    "fiat": ("https://gkpb.com.br/wp-content/uploads/2020/07/novo-logo-flag-fiat-2020-1024x744.png", "raw"),
+    "jac": ("https://images.seeklogo.com/logo-png/61/2/nuevo-jac-logo-png_seeklogo-610869.png", "raw"),
+    "chery": ("https://logos-world.net/wp-content/uploads/2021/08/Chery-Logo.png", "raw"),
+    "hyundai": ("https://logos-world.net/wp-content/uploads/2021/03/Hyundai-Logo-700x394.png", "raw"),
+    "mercedes-benz": ("https://logos-world.net/wp-content/uploads/2020/05/Mercedes-Benz-Logo.png", "raw"),
+    "bentley": ("https://logos-world.net/wp-content/uploads/2021/09/Bentley-Logo-500x281.png", "raw"),
+    "amg": ("https://logos-world.net/wp-content/uploads/2021/03/AMG-Logo-700x394.png", "raw"),
+
     "jaguar": (
         "https://s2-g1.glbimg.com/kdvi7nc3C8RSRvboLIi5djNhfjY=/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/3/o/rulqrTSf61hd1ooDvKhA/jaguar-logo-1024x576.webp",
         "raw",
