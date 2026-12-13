@@ -72,6 +72,15 @@ const EXAMPLE_RESPONSE = `{
   }
 }`;
 
+const EXAMPLE_MCP = `// MCP público (Streamable HTTP, sem chave) — para clientes MCP/LLM:
+{
+  "mcpServers": {
+    "consulta-recall": { "url": "https://recall.consulta.dev.br/mcp" }
+  }
+}
+// Tools: check_recall {vin?, brand?, model?, modelYear?}
+//        recall_stats {} | list_brands {limit?} | list_campaigns {brand?, model?, limit?, offset?}`;
+
 const EXAMPLE_WIDGET = `// Widget mínimo: chame a API do seu backend ou direto do navegador (CORS aberto)
 const res = await fetch(
   "https://recall.consulta.dev.br/api/v1/recall/check?brand=" +
@@ -268,6 +277,7 @@ export default async function RecallPage() {
             <CodeBlock id="recall-example-post" title="Com chassi (POST)" code={EXAMPLE_POST} />
             <CodeBlock id="recall-example-response" title="Resposta (resumo)" code={EXAMPLE_RESPONSE} />
             <CodeBlock id="recall-example-widget" title="Widget no seu sistema" code={EXAMPLE_WIDGET} />
+            <CodeBlock id="recall-example-mcp" title="MCP público" code={EXAMPLE_MCP} />
           </div>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

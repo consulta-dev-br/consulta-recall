@@ -46,6 +46,10 @@ Sem chave. Rate limit por IP: **60/min** anônimo; chave em `RECALL_PRO_API_KEYS
 
 Resposta (`data`): `status`, `confidence`, `matches[]` (`level`, `confidence`, `reason`, `campaign`), `coverage` (fonte, `baseVersion`, `importedAt`, totais, `scopeNote`), `disclaimer`.
 
+## 2b. MCP público
+
+`POST https://recall.consulta.dev.br/mcp` (Streamable HTTP stateless, sem chave — SDK oficial, `src/app/mcp/route.ts`). Tools: `check_recall {vin?, brand?, model?, modelYear?}` (mesma base/match da API REST, limite 60/min por IP), `recall_stats {}`, `list_brands {limit?}`, `list_campaigns {brand?, model?, limit?, offset?}`. Toda resposta carrega fonte, versão da base e o aviso de que ausência de casamento não significa ausência de recall.
+
 ## 3. Match conservador em 3 níveis
 
 | Nível | Critério | Confiança | Status |
