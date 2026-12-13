@@ -168,36 +168,40 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
 
           {/* Barra única estilo Google: chassi (VIN) | câmera | consultar */}
           <div className="mt-6">
-            <div className="flex items-center gap-1.5 rounded-full border border-border bg-background p-1.5 shadow-sm transition-shadow focus-within:border-foreground/40 focus-within:shadow-md">
-              <Search className="ml-2.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-              <label htmlFor="recall-vin" className="sr-only">Chassi (VIN)</label>
-              <input
-                id="recall-vin"
-                name="chassi"
-                autoComplete="off"
-                className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[16px] uppercase leading-snug tracking-wide text-foreground outline-none placeholder:normal-case placeholder:text-muted-foreground"
-                placeholder="Chassi (VIN)"
-                value={vin}
-                onChange={(e) => setVin(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17))}
-              />
-              <button
-                type="button"
-                onClick={openScanner}
-                aria-label="Abrir câmera para ler o QR do CRLV-e"
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-accent/10 px-3 text-xs font-extrabold text-accent transition-colors hover:bg-accent/20 sm:px-4"
-              >
-                {autofillConfiguration && !scannerReady ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Camera className="h-4 w-4" aria-hidden="true" />}
-                <span className="hidden min-[420px]:inline">Câmera</span>
-              </button>
-              <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border" />
-              <button
-                type="submit"
-                disabled={loading}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-semibold text-background transition-colors hover:bg-foreground/85 disabled:opacity-60 sm:px-5 sm:text-sm"
-              >
-                {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
-                Consultar
-              </button>
+            <div className="flex flex-col gap-2 rounded-[28px] border border-border bg-background p-2 shadow-sm transition-shadow focus-within:border-foreground/40 focus-within:shadow-md min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-1.5 min-[480px]:rounded-full">
+              <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                <Search className="ml-2.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <label htmlFor="recall-vin" className="sr-only">Chassi (VIN)</label>
+                <input
+                  id="recall-vin"
+                  name="chassi"
+                  autoComplete="off"
+                  className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[16px] uppercase leading-snug tracking-wide text-foreground outline-none placeholder:normal-case placeholder:text-muted-foreground"
+                  placeholder="Chassi (VIN)"
+                  value={vin}
+                  onChange={(e) => setVin(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17))}
+                />
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={openScanner}
+                  aria-label="Abrir câmera para ler o QR do CRLV-e"
+                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-accent/10 px-3 text-xs font-extrabold text-accent transition-colors hover:bg-accent/20 min-[480px]:flex-none sm:px-4"
+                >
+                  {autofillConfiguration && !scannerReady ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Camera className="h-4 w-4" aria-hidden="true" />}
+                  Câmera
+                </button>
+                <span aria-hidden="true" className="hidden h-6 w-px shrink-0 bg-border min-[480px]:block" />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-semibold text-background transition-colors hover:bg-foreground/85 disabled:opacity-60 min-[480px]:flex-none sm:px-5 sm:text-sm"
+                >
+                  {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+                  Consultar
+                </button>
+              </div>
             </div>
             <p className="mx-auto mt-3 flex max-w-sm items-center justify-center gap-1.5 text-center text-xs leading-relaxed text-muted-foreground"><CarFront className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Use a câmera para ler o QR oficial e preencher marca/modelo e ano automaticamente.</p>
           </div>
