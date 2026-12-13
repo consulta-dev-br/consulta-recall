@@ -133,6 +133,7 @@ export default async function RecallPage() {
             { href: "/marcas", label: "Marcas" },
             { href: "/modelos", label: "Modelos" },
             { href: "#api-docs", label: "API" },
+            { href: "#mcp", label: "MCP público" },
             { href: "https://consulta.dev.br", label: "consulta.dev.br", external: true },
           ]} />
           <nav className="hidden items-center gap-6 text-xs font-semibold text-muted-foreground md:flex" aria-label="Produto">
@@ -141,6 +142,7 @@ export default async function RecallPage() {
             <Link href="/marcas" className="hover:text-foreground">Marcas</Link>
             <Link href="/modelos" className="hover:text-foreground">Modelos</Link>
             <a href="#api-docs" className="hover:text-foreground">API</a>
+            <a href="#mcp" className="hover:text-foreground">MCP</a>
             <a href="https://consulta.dev.br" className="hover:text-foreground">consulta.dev.br</a>
           </nav>
         </div>
@@ -269,6 +271,17 @@ export default async function RecallPage() {
               <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">year</code>/<code className="rounded bg-secondary px-1.5 py-0.5 text-sm">ano</code>.
               Limite de 60/min por IP (chave Pro eleva para 600/min). Estatísticas públicas em{" "}
               <code className="rounded bg-secondary px-1.5 py-0.5 text-sm">GET /api/v1/recall/stats</code>.
+            </p>
+          </div>
+
+          <div id="mcp" className="mt-10 rounded-2xl border border-accent/30 bg-accent/5 p-5 text-left sm:p-6">
+            <h3 className="text-lg font-extrabold text-foreground">MCP público do recall</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              Clientes MCP/LLM podem consultar o recall direto em{" "}
+              <code className="rounded bg-background px-1.5 py-0.5 text-xs">https://recall.consulta.dev.br/mcp</code>{" "}
+              (Streamable HTTP, sem chave). Tools: <strong className="text-foreground">check_recall</strong> (chassi/marca/modelo/ano),{" "}
+              <strong className="text-foreground">recall_stats</strong>, <strong className="text-foreground">list_brands</strong> e{" "}
+              <strong className="text-foreground">list_campaigns</strong> — sempre com fonte, versão da base e nível de confiança.
             </p>
           </div>
 
