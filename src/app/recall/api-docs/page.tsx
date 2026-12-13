@@ -17,8 +17,8 @@ const base = createPageMetadata({
 
 export const metadata: Metadata = {
   ...base,
-  alternates: { canonical: `${RECALL_PUBLIC_URL}/docs` },
-  openGraph: { ...(base.openGraph ?? {}), url: `${RECALL_PUBLIC_URL}/docs` },
+  alternates: { canonical: `${RECALL_PUBLIC_URL}/developers` },
+  openGraph: { ...(base.openGraph ?? {}), url: `${RECALL_PUBLIC_URL}/developers` },
 };
 
 function CodeBlock({ id, title, code }: { id: string; title: string; code: string }) {
@@ -89,7 +89,7 @@ export default function ApiDocsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(webSiteJsonLd()) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd([
         { name: "API Nacional de Recall de Veículos", url: `${RECALL_PUBLIC_URL}/` },
-        { name: "Documentação para desenvolvedores", url: `${RECALL_PUBLIC_URL}/docs` },
+        { name: "Documentação para desenvolvedores", url: `${RECALL_PUBLIC_URL}/developers` },
       ])) }} />
       <section className="container mx-auto max-w-4xl px-4 py-10 sm:px-8 sm:py-14">
         <nav aria-label="Trilha" className="text-xs font-semibold text-muted-foreground">

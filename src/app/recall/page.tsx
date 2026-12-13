@@ -73,8 +73,8 @@ export default async function RecallPage() {
             { href: "#como-funciona", label: "Como funciona" },
             { href: "/marcas", label: "Marcas" },
             { href: "/modelos", label: "Modelos" },
-            { href: "/docs", label: "API" },
-            { href: "/docs#mcp", label: "MCP público" },
+            { href: "/developers", label: "API" },
+            { href: "/developers#mcp", label: "MCP público" },
             { href: "https://consulta.dev.br", label: "consulta.dev.br", external: true },
           ]} />
           <nav className="hidden items-center gap-6 text-xs font-semibold text-muted-foreground md:flex" aria-label="Produto">
@@ -82,8 +82,8 @@ export default async function RecallPage() {
             <a href="#como-funciona" className="hover:text-foreground">Como funciona</a>
             <Link href="/marcas" className="hover:text-foreground">Marcas</Link>
             <Link href="/modelos" className="hover:text-foreground">Modelos</Link>
-            <Link href="/docs" className="hover:text-foreground">API</Link>
-            <Link href="/docs#mcp" className="hover:text-foreground">MCP</Link>
+            <Link href="/developers" className="hover:text-foreground">API</Link>
+            <Link href="/developers#mcp" className="hover:text-foreground">MCP</Link>
             <a href="https://consulta.dev.br" className="hover:text-foreground">consulta.dev.br</a>
           </nav>
         </div>
@@ -266,7 +266,7 @@ export default async function RecallPage() {
                 API REST aberta e <strong className="text-foreground">MCP público</strong> para plugar o recall no seu sistema, widget ou agente —
                 sem chave, com limites claros e resposta sempre atribuída à fonte.
               </p>
-              <Link href="/docs" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent">Ver API e MCP <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/developers" className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent">Ver API e MCP <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </article>
           </div>
 
@@ -278,10 +278,10 @@ export default async function RecallPage() {
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <Link href="/docs" className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90">
+              <Link href="/developers" className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-accent-foreground shadow transition-colors hover:bg-accent/90">
                 <FileJson2 className="h-4 w-4" aria-hidden="true" /> Documentação da API
               </Link>
-              <Link href="/docs#mcp" className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary">
+              <Link href="/developers#mcp" className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:bg-secondary">
                 MCP público
               </Link>
             </div>

@@ -46,8 +46,8 @@ const nextConfig = {
       { source: "/marcas", has: [{ type: "host", value: "recall.consulta.dev.br" }], destination: "/recall/marcas" },
       { source: "/modelos/:path*", has: [{ type: "host", value: "recall.consulta.dev.br" }], destination: "/recall/modelos/:path*" },
       { source: "/modelos", has: [{ type: "host", value: "recall.consulta.dev.br" }], destination: "/recall/modelos" },
-      { source: "/docs", has: [{ type: "host", value: "recall.consulta.dev.br" }], destination: "/recall/api-docs" },
-      { source: "/docs/:path*", has: [{ type: "host", value: "recall.consulta.dev.br" }], destination: "/recall/api-docs/:path*" },
+      { source: "/developers", has: [{ type: "host", value: "recall.consulta.dev.br" }], destination: "/recall/api-docs" },
+      { source: "/developers/:path*", has: [{ type: "host", value: "recall.consulta.dev.br" }], destination: "/recall/api-docs/:path*" },
     ];
   },
   reactStrictMode: true,
