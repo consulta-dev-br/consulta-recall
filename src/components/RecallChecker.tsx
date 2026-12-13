@@ -166,17 +166,40 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
             <p className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">Leia o QR oficial do documento — ou digite os dados do veículo</p>
           </div>
 
-          {/* Scan do CRLV-e — sempre visível, igual ao hero do Autofill */}
-          <div className="mt-6 text-center">
-            <button
-              type="button"
-              onClick={openScanner}
-              className="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-base font-extrabold text-accent-foreground shadow-lg shadow-accent/25 transition hover:bg-accent/90"
-            >
-              {autofillConfiguration && !scannerReady ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Camera className="h-4 w-4" aria-hidden="true" />}
-              Abrir câmera
-            </button>
-            <p className="mx-auto mt-3 flex max-w-sm items-center justify-center gap-1.5 text-xs leading-relaxed text-muted-foreground"><CarFront className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Use a câmera para ler o QR oficial e preencher marca/modelo e ano automaticamente.</p>
+          {/* Barra única estilo Google: chassi (VIN) | câmera | consultar */}
+          <div className="mt-6">
+            <div className="flex items-center gap-1.5 rounded-full border border-border bg-background p-1.5 shadow-sm transition-shadow focus-within:border-foreground/40 focus-within:shadow-md">
+              <Search className="ml-2.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <label htmlFor="recall-vin" className="sr-only">Chassi (VIN)</label>
+              <input
+                id="recall-vin"
+                name="chassi"
+                autoComplete="off"
+                className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[16px] uppercase leading-snug tracking-wide text-foreground outline-none placeholder:normal-case placeholder:text-muted-foreground"
+                placeholder="Chassi (VIN)"
+                value={vin}
+                onChange={(e) => setVin(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17))}
+              />
+              <button
+                type="button"
+                onClick={openScanner}
+                aria-label="Abrir câmera para ler o QR do CRLV-e"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-accent/10 px-3 text-xs font-extrabold text-accent transition-colors hover:bg-accent/20 sm:px-4"
+              >
+                {autofillConfiguration && !scannerReady ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Camera className="h-4 w-4" aria-hidden="true" />}
+                <span className="hidden min-[420px]:inline">Câmera</span>
+              </button>
+              <span aria-hidden="true" className="h-6 w-px shrink-0 bg-border" />
+              <button
+                type="submit"
+                disabled={loading}
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-4 text-xs font-semibold text-background transition-colors hover:bg-foreground/85 disabled:opacity-60 sm:px-5 sm:text-sm"
+              >
+                {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+                Consultar
+              </button>
+            </div>
+            <p className="mx-auto mt-3 flex max-w-sm items-center justify-center gap-1.5 text-center text-xs leading-relaxed text-muted-foreground"><CarFront className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> Use a câmera para ler o QR oficial e preencher marca/modelo e ano automaticamente.</p>
           </div>
           {scanNotice ? <p className="mt-3 rounded-lg border border-border bg-background px-3 py-2 text-[11px] leading-relaxed text-muted-foreground" role="status">{scanNotice}</p> : null}
 
@@ -184,7 +207,7 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
             type="button"
             aria-expanded={showManual}
             onClick={() => setShowManual((v) => !v)}
-            className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-1.5 text-xs font-bold text-accent"
+            className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-border bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             Sem o CRLV-e agora? Digite os dados do veículo <span aria-hidden="true" className={`transition-transform ${showManual ? "rotate-180" : ""}`}>▾</span>
           </button>
@@ -202,21 +225,16 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
               <span className="mb-1 block text-[10px] font-bold text-foreground">Ano de fabricação</span>
               <input id="recall-year" name="ano" inputMode="numeric" className={inputClass} placeholder="Ex.: 2021" value={year} onChange={(e) => setYear(e.target.value.replace(/[^\d]/g, "").slice(0, 4))} />
             </label>
-            <label className="col-span-2">
-              <span className="mb-1 block text-[10px] font-bold text-foreground">Chassi (VIN) <span className="font-normal text-muted-foreground">— opcional, 17 caracteres</span></span>
-              <input id="recall-vin" name="chassi" className={`${inputClass} uppercase tracking-wider`} placeholder="Digite os 17 caracteres do chassi" value={vin} onChange={(e) => setVin(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 17))} />
-            </label>
           </div>
 
           ) : null}
 
-          <button type="submit" disabled={loading} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-base font-semibold text-background shadow transition-colors hover:bg-foreground/85 disabled:opacity-60">
-            {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
-            Consultar recall
-          </button>
-          <p className="mt-3 text-center text-[11px] leading-relaxed text-muted-foreground">
-            A foto fica no seu aparelho. Só os dados do veículo seguem para a consulta — sem cadastro, sem guardar seu documento.
-          </p>
+          {showManual ? (
+            <button type="submit" disabled={loading} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-base font-semibold text-background shadow transition-colors hover:bg-foreground/85 disabled:opacity-60">
+              {loading ? <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
+              Consultar recall
+            </button>
+          ) : null}
         </form>
       </div>
 
