@@ -33,7 +33,7 @@ DOMAINS = {
     "citroen": "citroen.com.br", "toyota": "toyota.com.br", "peugeot": "peugeot.com.br",
     "subaru": "subaru.com.br", "ram": "ram.com.br", "nissan": "nissan.com.br",
     "renault": "renault.com.br", "mitsubishi": "mitsubishi-motors.com.br",
-    "hyundai": "hyundai.com.br", "chrysler": "chrysler.com", "jaguar": "jaguar.com.br",
+    "hyundai": "hyundai.com.br", "chrysler": "chrysler.com", "jaguar": "jaguar.com",
     "dodge": "dodge.com", "lexus": "lexus.com.br", "kia": "kia.com.br",
     "ducati": "ducati.com", "aston-martin": "astonmartin.com", "agrale": "agrale.com.br",
     "caoa-chery": "caoachery.com.br", "chery": "chery.com.br", "maserati": "maserati.com",
@@ -68,19 +68,138 @@ def brand_groups():
     return groups
 
 
-def fetch_logo(domain: str) -> Image.Image | None:
-    url = f"https://www.google.com/s2/favicons?domain={domain}&sz=128"
+def _open_remote(url: str) -> Image.Image | None:
     req = urllib.request.Request(url, headers={"User-Agent": "consulta.dev.br/brand-sprite"})
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = resp.read()
         img = Image.open(io.BytesIO(data))
         img.load()
-        if img.width < 32:  # favicon genérico/minúsculo do serviço = sem logo útil
-            return None
         return img.convert("RGBA")
     except Exception:
         return None
+
+
+def _usable(img: Image.Image | None, min_px: int = 40) -> Image.Image | None:
+    if img is None or img.width < min_px or img.height < min_px:
+        return None
+    return img
+
+
+def fetch_commons_logo(brand_name: str) -> Image.Image | None:
+    """Wikimedia Commons: busca '... logo' e usa o thumbnail de 256px."""
+    import urllib.parse
+
+    query = urllib.parse.urlencode({
+        "action": "query", "format": "json", "generator": "search",
+        "gsrsearch": f"{brand_name} logo", "gsrnamespace": "6", "gsrlimit": "3",
+        "prop": "imageinfo", "iiprop": "url|size", "iiurlwidth": "256",
+    })
+    try:
+        req = urllib.request.Request(
+            f"https://commons.wikimedia.org/w/api.php?{query}",
+            headers={"User-Agent": "consulta.dev.br/brand-sprite"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except Exception:
+        return None
+    pages = (payload.get("query") or {}).get("pages") or {}
+    # Prefere arquivos com "logo" no título; fotos de veículo/aviao não servem de logo.
+    ordered = sorted(pages.values(), key=lambda pg: 0 if "logo" in (pg.get("title") or "").lower() else 1)
+    for page in ordered:
+        title_l = (page.get("title") or "").lower()
+        if any(bad in title_l for bad in ("helicopter", "aircraft", "avião", "aviao")):
+            continue
+        for info in page.get("imageinfo") or []:
+            thumb = info.get("thumburl")
+            if thumb:
+                img = _usable(_open_remote(thumb), 40)
+                if img:
+                    return img
+    return None
+
+
+DIRECT_LOGOS = {
+    "galzerano": ("https://www.galzerano.com.br/wp-content/uploads/Logotipo.webp", "raw"),
+    "burigotto": (
+        "https://www.burigotto.com/static/version1796200806/frontend/PegPerego/burigotto/pt_BR/images/logo.svg",
+        "svg",
+    ),
+}
+
+
+def fetch_direct_logo(slug: str) -> Image.Image | None:
+    """Logo oficial em URL direta conhecida (site/Wikipedia), por slug."""
+    if slug == "stihl":
+        try:
+            req = urllib.request.Request(
+                "https://pt.wikipedia.org/api/rest_v1/page/summary/Stihl",
+                headers={"User-Agent": "consulta.dev.br/brand-sprite/1.0 (contato@consulta.dev.br)"},
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            thumb = (payload.get("thumbnail") or {}).get("source")
+            return _usable(_open_remote(thumb), 40) if thumb else None
+        except Exception:
+            return None
+    entry = DIRECT_LOGOS.get(slug)
+    if not entry:
+        return None
+    url, kind = entry
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+            "Accept": "image/avif,image/webp,image/png,*/*",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = resp.read()
+    except Exception:
+        return None
+    if kind == "svg":
+        import subprocess
+        import tempfile
+
+        with tempfile.NamedTemporaryFile(suffix=".svg", delete=False) as tmp:
+            tmp.write(data)
+            svg_path = tmp.name
+        png_path = svg_path + ".png"
+        try:
+            subprocess.run(
+                ["magick", "-background", "white", "-density", "200", svg_path, "-resize", "256x256", png_path],
+                check=True, timeout=30, capture_output=True,
+            )
+            img = Image.open(png_path)
+            img.load()
+            return _usable(img.convert("RGBA"), 40)
+        except Exception:
+            return None
+    try:
+        img = Image.open(io.BytesIO(data))
+        img.load()
+        return _usable(img.convert("RGBA"), 40)
+    except Exception:
+        return None
+
+
+def fetch_logo(domain: str, brand_name: str = "") -> Image.Image | None:
+    hosts = [domain] if domain.startswith("www.") else [domain, f"www.{domain}"]
+    for host in hosts:
+        for url in (
+            f"https://www.google.com/s2/favicons?domain={host}&sz=128",
+            f"https://logo.clearbit.com/{host}?size=128",
+            f"https://{host}/favicon.ico",
+            f"https://{host}/apple-touch-icon.png",
+        ):
+            img = _usable(_open_remote(url))
+            if img:
+                return img
+    if brand_name:
+        return fetch_commons_logo(brand_name)
+    return None
 
 
 def contain(img: Image.Image, box: int) -> Image.Image:
@@ -112,17 +231,19 @@ def main() -> None:
     sprite = Image.new("RGBA", (COLS * CELL, rows * CELL), (255, 255, 255, 255))
     positions: dict[str, list[int]] = {}
     with_logo = 0
+    missing_slugs: list[str] = []
     for index, (slug, name, _campaigns) in enumerate(groups):
         col, row = index % COLS, index // COLS
         positions[slug] = [col, row]
         domain = DOMAINS.get(slug)
-        logo = fetch_logo(domain) if domain else None
+        logo = None if slug in {"changhe", "hdsp-comercio-de-veiculos"} else (fetch_direct_logo(slug) or (fetch_logo(domain, name) if domain else fetch_commons_logo(name)))
         tile = Image.new("RGBA", (CELL, CELL), (255, 255, 255, 255))
         if logo is not None:
             with_logo += 1
             fitted = contain(logo, LOGO_BOX)
             tile.alpha_composite(fitted, ((CELL - fitted.width) // 2, (CELL - fitted.height) // 2))
         else:
+            missing_slugs.append(slug)
             tile = monogram_tile(name, slug)
         sprite.alpha_composite(tile, (col * CELL, row * CELL))
 
@@ -132,7 +253,10 @@ def main() -> None:
     (ROOT / "src/lib/brand-sprite.json").write_text(
         json.dumps({"cell": CELL, "cols": COLS, "rows": rows, "total": len(groups), "positions": positions}, indent=2) + "\n"
     )
+    missing = [slug for slug, _n, _c in groups if slug not in __import__("pathlib").Path("/dev/null").read_text("")] if False else []
     print(f"Sprite: {len(groups)} marcas ({with_logo} com logo real, {len(groups) - with_logo} monogramas) -> {out_png} ({COLS * CELL}x{rows * CELL})")
+    if missing_slugs:
+        print("Sem logo ainda:", ", ".join(missing_slugs))
 
 
 if __name__ == "__main__":
