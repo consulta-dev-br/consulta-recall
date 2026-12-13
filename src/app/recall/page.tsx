@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Camera, Database, FileJson2, ScanLine, ShieldAlert } from "lucide-react";
+import { ArrowRight, Camera, FileJson2, ShieldAlert } from "lucide-react";
 import { RecallChecker } from "@/components/RecallChecker";
 import { RecallMobileMenu } from "@/components/RecallMobileMenu";
 import { headers } from "next/headers";
@@ -102,7 +102,9 @@ export default async function RecallPage() {
         </svg>
         <div className="container relative mx-auto max-w-4xl px-4 pb-16 pt-12 text-center sm:px-8 sm:pt-20">
         <div className="space-y-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Grátis · Base oficial Procon-SP · desde 2002</p>
+          <p className="text-xs font-semibold uppercase leading-relaxed tracking-[0.18em] text-muted-foreground">
+            Grátis · Base oficial Procon-SP<span className="hidden sm:inline"> · </span><span className="block sm:inline">desde 2002</span>
+          </p>
           <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl">
             API Nacional de Recall de Veículos
           </h1>
@@ -127,7 +129,7 @@ export default async function RecallPage() {
       <section aria-label="Números da base" className="border-y border-border/50 bg-card/30 py-8">
         <div className="container mx-auto max-w-6xl px-4 sm:px-8">
           <div className="mx-auto max-w-3xl space-y-5 text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Consulta gratuita, com fonte oficial</h2>
+            <h2 className="text-balance text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Consulta gratuita,<br className="sm:hidden" /> com fonte oficial</h2>
                   <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Transformamos o Sistema de Acompanhamento de Recall do <strong className="text-foreground">Procon-SP</strong> — campanhas de veículos
             de todo o Brasil desde 2002 — numa API aberta. Consulte por modelo, ano ou chassi, ou leia o QR do CRLV-e com o
@@ -181,19 +183,8 @@ export default async function RecallPage() {
       </section>
 
       <section className="border-b border-border/50 bg-card/30 py-14 sm:py-16" aria-labelledby="como-funciona">
-        <div className="container mx-auto grid max-w-6xl gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:items-center">
-          <div className="space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 text-xs font-bold text-accent">
-              <ScanLine className="h-3.5 w-3.5" aria-hidden="true" /> Três níveis de confiança
-            </span>
-            <h2 id="como-funciona" className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-              Conservador de propósito: recall é item de segurança.
-            </h2>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Chassi dentro do padrão declarado na campanha é confirmação forte. Modelo + ano compatíveis indicam provável campanha.
-              Só o modelo coincidir é apenas um sinal para confirmar na montadora. Fora isso, dizemos “nenhuma campanha desta base casou” — nunca “este veículo não tem recall”.
-            </p>
-          </div>
+        <div className="container mx-auto max-w-5xl px-4 sm:px-8">
+          <h2 id="como-funciona" className="sr-only">Três níveis de confiança</h2>
           <ol className="grid gap-2.5 md:grid-cols-3 md:gap-4" aria-label="Níveis de confiança">
             {[
               ["1", "Chassi exato", "O chassi informado está dentro da faixa/padrão afetado declarado na campanha (texto completo do Procon-SP)."],

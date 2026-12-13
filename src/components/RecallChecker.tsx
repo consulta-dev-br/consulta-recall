@@ -168,8 +168,8 @@ export function RecallChecker({ autofillConfiguration }: { autofillConfiguration
 
           {/* Barra única estilo Google: chassi (VIN) | câmera | consultar */}
           <div className="mt-6">
-            <div className="flex flex-col gap-2 rounded-[28px] border border-border bg-background p-2 shadow-sm transition-shadow focus-within:border-foreground/40 focus-within:shadow-md min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-1.5 min-[480px]:rounded-full">
-              <div className="flex min-w-0 flex-1 items-center gap-1.5">
+            <div className="flex flex-col gap-2 min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-1.5 min-[480px]:rounded-full min-[480px]:border min-[480px]:border-border min-[480px]:bg-background min-[480px]:p-1.5 min-[480px]:shadow-sm min-[480px]:focus-within:border-foreground/40 min-[480px]:focus-within:shadow-md">
+              <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-full border border-border bg-background px-1.5 py-1 shadow-sm focus-within:border-foreground/40 min-[480px]:rounded-none min-[480px]:border-0 min-[480px]:bg-transparent min-[480px]:py-0 min-[480px]:shadow-none">
                 <Search className="ml-2.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <label htmlFor="recall-vin" className="sr-only">Chassi (VIN)</label>
                 <input
